@@ -1,6 +1,6 @@
 Customizing Generated Code
 --------------------
-If you have a code base generated from `ns-flip`, you don't need to know much about `ns-flip`.
+If you have a code base generated from `ns-flip`, you don't need to know much to use it.
 
 # Getting Started
 Install ns-flip globally:
