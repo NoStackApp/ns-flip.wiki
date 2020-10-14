@@ -1,4 +1,4 @@
-The [ns-flip](https://github.com/NoStackApp/ns-flip) CLI supports applying templates to the same code base multiple times without losing custom changes.  That divides up code maintenance.  A devhttps://github.com/NoStackApp/ns-flip/wiki/eloper of a site can focus entirely on custom content and a template maintainer can handle the large architecting and package updates.
+The [ns-flip](https://github.com/NoStackApp/ns-flip) CLI supports applying templates to the same code base multiple times without losing custom changes.  That divides up code maintenance.  A developer of a site can focus entirely on custom content and a template maintainer can handle the large architecting and package updates.
 
 # Uses
 There are a few use cases for this.  Perhaps you want to...
