@@ -7,7 +7,7 @@ There are a few use cases for this.  Perhaps you want to...
 * have others to modify and update your code.  Rather than having to hire someone capable of architecting it, you can hire a basic developer at a fraction of the cost.  They will have to understand much less, and they can do a lot less damage, because their code is limited to designated custom locations.
 
 # Documentation
-From these use cases, we see three roles, each with their own documentation:
+There are three roles above, and for each there is separate documentation:
 1. [Adding Custom Code](Adding-Custom-Code)
 2. [Building a Code Base](Building-Code-Bases)
 3. [Creating Templates](Creating-Templates)
