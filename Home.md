@@ -4,7 +4,7 @@ The [ns-flip](https://github.com/NoStackApp/ns-flip) CLI supports applying templ
 There are a few use cases for this.  Perhaps you want to...
 * promote a particular framework or tool with templates.
 * regularly create very similar code bases.  For instance, an app developer.
-* have others to modify and update your code.  Rather than having to hire someone capable of architecting it, you can hire a basic developer at a fraction of the cost.  They will have to understand much less, and they can do a lot less damage, because their code is limited to designated custom locations.
+* have others modify and update your code.  Rather than having to hire someone capable of architecting it, you can hire a basic developer at a fraction of the cost.  They will have to understand much less, and they can do a lot less damage, because their code is limited to designated custom locations.
 
 # Documentation
 There are three roles above, and for each there is separate documentation:
