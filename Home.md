@@ -8,6 +8,6 @@ There are a few use cases for this.  Perhaps you want to...
 
 # Documentation
 From these use cases, we see three roles, each with their own documentation:
-1. [Adding Custom Code](Creating-Custom-Code)
-2. [Building a Code Base](https://github.com/NoStackApp/ns-flip/wiki/Building-Code-Bases)
-3. [Creating Templates](https://github.com/NoStackApp/ns-flip/wiki/Creating-Templates)
+1. [Adding Custom Code](Adding-Custom-Code)
+2. [Building a Code Base](Building-Code-Bases)
+3. [Creating Templates](Creating-Templates)
