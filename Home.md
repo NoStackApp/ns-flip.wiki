@@ -8,9 +8,9 @@ There are a few use cases for this.  Perhaps you want to...
 
 # Documentation
 From these use cases, we see three roles, each with their own documentation:
-1. A [custom code developer](https://github.com/NoStackApp/ns-flip/wiki/Creating-Custom-Code)
-2. A base code architect
-3. A template maintainer
+1. A [Adding Custom Code](https://github.com/NoStackApp/ns-flip/wiki/Creating-Custom-Code)
+2. A [Building a Code Base](https://github.com/NoStackApp/ns-flip/wiki/Building-Code-Bases)
+3. A [Creating Templates](https://github.com/NoStackApp/ns-flip/wiki/Creating-Templates)
 
 
 # Using Templates
@@ -40,7 +40,7 @@ cd $CODE_DIR
 sudo rm -r $CODE_DIR
 mv $CODE_DIR.old $CODE_DIR
 
-```
+```https://github.com/NoStackApp/ns-flip/wiki/Building-Code-Bases
 
 Follow these steps:
 1. You will need to install `ns-flip` globally: `npm i ns-flip`. 
