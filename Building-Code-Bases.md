@@ -1,40 +1,37 @@
 Building Code Bases with Templates
 -----------------------------------
+# Getting started
+1. Install the cli:
+```
+npm i -g ns-flip
+```
 
-# Using Templates
-Here is a sample session where a code base is generated from a template for an app.  A lot of these steps should only be done once.
+2. Install your template.  For instance, say you want this [sample template](https://github.com/YizYah/basicNsFrontTemplate):
+```
+cd ~/projects
+git clone git@github.com:YizYah/basicNsFrontTemplate.git
+```
+will install the template at `~/projects/nsBasicTemplate`.  
 
+3. Create your starter
 ```
 TEMPLATE_DIR=~/projects/nsBasicTemplate
 STARTER_DIR=~/temp/baseapp4
+ns newstarter -t <template> -s <starter>
+```
+Warning: for some templates, creating the starter can take a while. A template may run a number of steps including installations.
+
+Note that you should create a new starter any time your template is updated.  You can generate as many projects as you like from the same starter.  Actually, you can modify the starter directly yourself, and the modifications will propogate to generated code, but we recommend against that, because any changes that you make will be lost when you update it.
+
+4. Generate a code base:
+```
 CODE_DIR=~/temp/multitask4
-
-npm i ns-flip
-nsfront newstarter -t $TEMPLATE_DIR -s $STARTER_DIR
-nsfront generate -c $CODE_DIR
-nsfront generate -c $CODE_DIR
+ns generate -c $CODE_DIR
 ```
 
-To delete prior to starting over:
-```
-sudo rm -r $CODE_DIR
-sudo rm -r $STARTER_DIR
-cd ~/temp
-nsfront newstarter -t $TEMPLATE_DIR -s $STARTER_DIR
-nsfront newapp -t $TEMPLATE_DIR -a $STARTER_DIR
-nsfront newapp -t $TEMPLATE_DIR -a $CODE_DIR -b $STARTER_DIR
-cd $CODE_DIR
+5. Read the instructions provided by your template.  Minimally, your template README should tell you any unique data that needs to be contained in your ns file.
 
-sudo rm -r $CODE_DIR
-mv $CODE_DIR.old $CODE_DIR
-
-```https://github.com/NoStackApp/ns-flip/wiki/Building-Code-Bases
-
-Follow these steps:
-1. You will need to install `ns-flip` globally: `npm i ns-flip`. 
-2. Clone the template that you want to use to your local.
-3. Call `nsfront newapp -t <template dir> -a <placeholder app directory>` and the placeholder app will be created wherever you specified. This step may take some time (for instance, if the template has to install a lot of packages).
-4. Edit the `ns.yml` file in the "meta" directory.  That is a yaml file.  If you have not worked with yaml files, you should take a minute to search them and learn their syntax.
+6. Edit the `ns.yml` file in the `$CODE_DIR/meta` directory.  That is a yaml file.  If you have not worked with yaml files, take a minute to [learn YAML](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html).
   
     a. You need to replace `myApp` with the name that you want, and if necessary globally replace `user` with whatever you want for the user for that app, e.g. `buyer`.
     
