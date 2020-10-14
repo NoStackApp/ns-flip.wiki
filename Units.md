@@ -1,22 +1,18 @@
-# Data Type Hierarchies
+Units
+-----
 
-units:
-  list:
-    userClass: user
-    slug: List
-    highestComponent: Item
-    hierarchy:
-      constrain#user:
-        create#item: null
+You can ignore this section altogether if your template does not support dynamic data.  (Or if your own code base does not use that capability.)  But if you expect to use queries, you will probably need to add at least one unit to your ns file. 
 
-### Intro to Units
-A unit is a building block for a dynamic UI.  It's typically a query to the back end.
+# Intro
+A _unit_ is a building block for a dynamic UI.  It's typically a query to the back end.
 
 An `ns.yml` for an app contains the `units` section. It is an object of units, each of which contains a `hierarchy` of data types.  
 
 Here's a typical unit specification in the `ns.yml` file:
 ```
   products:
+    slug: Products
+    highestComponent: Product
     hierarchy:
       constrain#seller:
           create#product:
@@ -24,6 +20,10 @@ Here's a typical unit specification in the `ns.yml` file:
                   create#details: nullCreating a 
               create#location: null
 ```
+A `slug` may be used in some templates, for instance to create a filename.  The `highestComponent` also may be needed.  Your template should tell you in such a case.
+
+The main thing to specify is the hierarchy.  Every unit is based upon a hierarchy of data types.
+
 First note that every string to describe a data type contains a pound sign ('#") as a delimiter.  
 
 * To the left of the pound sign is the name of a type of data node permitted by the template.  In this case, the template allows for at least 2 types of data nodes: `constrain` and `create`.  (The template specifies types of files generated for each.).  
@@ -31,9 +31,11 @@ First note that every string to describe a data type contains a pound sign ('#")
 
 Each data type in the hierarchy contains as a value it's children.  If there are no children, the value is `null`.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
 
-An important constraint is that in a given unit's hieararchy each data type appears only once.  
+An important constraint is that in a given unit's hierarchy each data type appears **only once**.  
 
-You can, of course, start simple and build Creating a them up.  Any time you like, you can call `makecode` and it will modify the code that you have so far to include changes to your units and their hierarchies.
+You can, of course, start simple and build Creating a them up.  Any time you like, you can call `ns generate` and it will modify the code that you have so far to include changes to your units and their hierarchies.
+
+# Building a Hierarchy
 
 To create a hierarchy, think in terms of what you want to display.  If for instance you expect to show a list of watches as the highest level of a UI unit, then your hierarchy should be rooted in watches.  Maybe for each watch you will have a list of sellers.  
 ```
@@ -46,7 +48,7 @@ catalog:
                 phone: null
         cost: null
 ```
-Look in the README file of your template for information about the types of elements used.
+Look in the `README` file of your template for information about the types of elements used.
 
 But if you want the sellers to be shown on the top with the watches that they carry, then you'd reverse that.
  
@@ -62,7 +64,7 @@ catalog:
 ```
 You can extend a hierarchy as many levels deep as you like.  When a type has no child types, it should receive the value of null.
 
-### Data Types
+# Data Types
 Note that nothing is stated in the hierarchy about data type.  By default, everything is a string.  Other types may be supported by specific templates and by various frameworks.  For instance, the NoStack backend currently supports strings, numbers, booleans and sets.
 
 By default, everything is a string.  When you want to generate a backend as well, you need to provide more information. A template may also support multiple data types.
@@ -72,9 +74,9 @@ To start, you can try producing something with just strings.  In addition to the
     properties:
         done:
             dataType: boolean
-```
+```makecode
 
-### Joins 
+# Joins 
 More complex interfaces can be built with joining units, which provides complete querying expressive power if the template is used for connecting to an actual backend.
 
-[//]: # (add)
+[More documentation about Joins is planned.]
