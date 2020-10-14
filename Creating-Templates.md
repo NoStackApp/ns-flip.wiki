@@ -41,11 +41,11 @@ Those are the essential ingredients to a template:
 6. the `sample.ns.yml` should contain an ns file that will be the initial one received by users of your template.  It should ideally show what your template can do.
 7. The `README.md` file describes the template.
 8. A `config.yml` file tells about the various configurations.
-* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
-* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  NsFront will read in your partials before generating files and you can make reference to them in your template files.
 
 ## Build the Standard Files
-1. Select code for a sample app or something from which you want to create a template.  Identify within it the 3 types of files which a template can create:
+1. Select code for a sample app or something f* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
+* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  NsFront will read in your partials before generating files and you can make reference to them in your template files.
+rom which you want to create a template.  Identify within it the 3 types of files which a template can create:
    * standard (always show up)
    * custom static (any generated code base will have a number of them, but the number will vary for each code base)
    * custom dynamic (code bases will dynamically determine contents based on queries).
