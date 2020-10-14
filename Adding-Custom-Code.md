@@ -11,6 +11,6 @@ Then you can test your code for compatibility with the rules for custom code whe
 $ ns test -c <code directory>
 ```
 # Safe Custom Code
-You can see the rules for [safe custom code](Safe Custom Code).
+You can see the rules for [safe custom code](Safe-Custom-Code).
 
 # Understanding `ns test` Results
