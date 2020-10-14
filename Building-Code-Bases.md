@@ -23,9 +23,10 @@ Warning: for some templates, creating the starter can take a while. A template m
 
 Note that you should create a new starter any time your template is updated.  You can generate as many projects as you like from the same starter.  Actually, you can modify the starter directly yourself, and the modifications will propogate to generated code, but we recommend against that, because any changes that you make will be lost when you update it.
 
-4. Generate a code base:
+4. Create a first code base and generate code to it:
 ```
 CODE_DIR=~/temp/multitask4
+ns newcode -c $CODE_DIR -s $STARTER_DIR
 ns generate -c $CODE_DIR
 ```
 
@@ -37,83 +38,11 @@ ns generate -c $CODE_DIR
     
     b. You need to create a set of units under
      `units`. The semantic meaning of a unit will vary depending upon the template, but you can roughly think of them as pages or screens in your app. Each one must have a `hierarchy` of data types.  See [Creating a Data Type Hierarchy](##Creating a Data Type Hierarchy) below.
-6. Call `nsfront makecode -a <app dir>` to generate your app code according to the template.
+6. Call `ns newcode -c $` to generate your app code according to the template.
 7. In your `ns.yml` file is a path from your directory root specified in `dirs.custom`.  It may simply be `src/custom`.  You can put any code or other files into that file, and add as many directories as you'd like. 
 8. Any custom modifications to code must conform to the [NoStack Front End Guidelines](https://bit.ly/nsFrontEndRules) or it will be lost when you update the template.
 9. It is a good practice to run `nsfront test -a <appDir>` regularly, maybe before pushing.
 10. You can update or replace the template whenever you like. Common sense dictates that you should push to a safe branch before you do so, and make sure to run `nsfront test -a <appDir>` first to be certain that your custom changes are safe.  Then, you can update `template.dir` in the `ns.yml` file, or simply replace the template in its current directory.  Finally, run `nsfront makecode` as before. 
-
-##Creating a Data Type Hierarchy
-
-### Intro to Units
-A unit is a building block for a dynamic UI.  It's typically a query to the back end.
-
-An `ns.yml` for an app contains the `units` section. It is an object of units, each of which contains a `hierarchy` of data types.  
-
-Here's a typical unit specification in the `ns.yml` file:
-```
-  products:
-    hierarchy:
-      constrain#seller:
-          create#product:
-              create#spec:
-                  create#details: null
-              create#location: null
-```
-First note that every string to describe a data type contains a pound sign ('#") as a delimiter.  
-
-* To the left of the pound sign is the name of a type of data node permitted by the template.  In this case, the template allows for at least 2 types of data nodes: `constrain` and `create`.  (The template specifies types of files generated for each.).  
-* To the right of the pound sign is the name of the data type.  
-
-Each data type in the hierarchy contains as a value it's children.  If there are no children, the value is `null`.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
-
-An important constraint is that in a given unit's hieararchy each data type appears only once.  
-
-You can, of course, start simple and build them up.  Any time you like, you can call `makecode` and it will modify the code that you have so far to include changes to your units and their hierarchies.
-
-To create a hierarchy, think in terms of what you want to display.  If for instance you expect to show a list of watches as the highest level of a UI unit, then your hierarchy should be rooted in watches.  Maybe for each watch you will have a list of sellers.  
-```
-catalog:
-    hierarchy:
-        watch:
-            store:
-                location: null
-                hours: null
-                phone: null
-        cost: null
-```
-Look in the README file of your template for information about the types of elements used.
-
-But if you want the sellers to be shown on the top with the watches that they carry, then you'd reverse that.
- 
-```
-catalog:
-    hierarchy:
-        store:
-            location: null
-            hours: null
-            phone: null
-            watch
-                cost: null
-```
-You can extend a hierarchy as many levels deep as you like.  When a type has no child types, it should receive the value of null.
-
-### Data Types
-Note that nothing is stated in the hierarchy about data type.  By default, everything is a string.  Other types may be supported by specific templates and by various frameworks.  For instance, the NoStack backend currently supports strings, numbers, booleans and sets.
-
-By default, everything is a string.  When you want to generate a backend as well, you need to provide more information. A template may also support multiple data types.
-
-To start, you can try producing something with just strings.  In addition to the required `hierarchy`, a unit specification may also include a `properties` section that specifies various properties for data types.  For instance, the following exerpt from an `ns.yml` file shows that for the type `done` the data type is `boolean`.
-```
-    properties:
-        done:
-            dataType: boolean
-```
-
-### Joins 
-More complex interfaces can be built with joining units, which provides complete querying expressive power if the template is used for connecting to an actual backend.
-
-[//]: # (add)
 
 
 # Creating Templates
