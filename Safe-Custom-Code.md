@@ -1,4 +1,4 @@
-Making Custom Changes
+Safe Custom Code
 ------------------------
 Your changes need to follow the guidelines below to be preserved even after a regeneration.  If you have a problem with doing so, please contact us at info@pivotate.com with any issues or requests.
  
@@ -31,7 +31,7 @@ The files contain several sections which can be replaced by your own code.  They
 // ns__end_section <location name>
 ```
 
-Please note that, even though your replacement will be preserved, that doesn't mean that the code might be broken.  For instance, if in the future the ns file changes and there's a different hieararchy in a unit, a query might change as well on the back end, breaking your replaced code.   So it’s always preferred to used custom code sections rather than to replacement code.  And in general, it's better to replace a subsection than a larger section.  But, often replacement code will be necessary somewhere in a code base. To replace a section, change the commented out delimiters as follows, and then your changes to the code within will persist:
+Please note that, even though your replacement will be preserved, that doesn't mean that the code might be broken.  For instance, if in the future the ns file changes and there's a different hierarchy in a unit, a query might change as well on the back end, breaking your replaced code.   So it’s always preferred to used custom code sections rather than to replacement code.  And in general, it's better to replace a subsection than a larger section.  But, often replacement code will be necessary somewhere in a code base. To replace a section, change the commented out delimiters as follows, and then your changes to the code within will persist:
 
 ```
 // ns__start_replacement <location name>
