@@ -1,0 +1,45 @@
+Making Custom Changes
+------------------------
+Your changes need to follow the guidelines below to be preserved even after a regeneration.  If you have a problem with doing so, please contact us at info@pivotate.com with any issues or requests.
+ 
+
+The following types of changes are preserved:
+1. Code in Designated Custom Locations
+2. Replacement of Designated Sections
+3. Files in a designated custom folder
+
+
+# Custom Added Code
+You may insert any code that your app requires within designated locations.  A custom code location is currently specified with commented out delimiters at the beginning and end, as follows:
+
+```
+// ns__custom_start unit: <unit name> comp: <component  name> loc: <location name>
+…  custom code inserted here…
+// ns__custom_end unit: <unit name> comp: <component  name> loc: <location name>
+```
+
+That code should be replaced completely after a generation, and is ideal.  If you feel a need to add custom code somewhere else in a file, contact info@pivotate.com and specify the file and location, showing the code that you want to add.  We are actively adding the custom locations currently.
+
+Please understand that code outside of the custom locations will not persevere through a regeneration of the code.
+
+# Replacement Code
+The files contain several sections which can be replaced by your own code.  They are currently designated as follows:
+
+```
+// ns__start_section <location name>
+…  replaceable here…
+// ns__end_section <location name>
+```
+
+Please note that if anything on the backend that is relevant to replaced code changes, then the code might be broken.   So it’s always preferred to add custom code rather than replacement code.  But, often replacement code will be necessary somewhere in an app. To replace a section, change the commented out delimiters as follows, and then your changes to the code within will persist:
+
+```
+// ns__start_replacement <location name>
+…  replaceable here…
+// ns__end_replacement <location name>
+```
+
+# Custom Files
+
+There is a designated folder, usually `src/custom`, for your own code.  You can do whatever you’d like there.  Just realize that the more you change from generated code the more fragile the changes will be, so the general rule is that it’s better to stick to the generated components if you can.
+
