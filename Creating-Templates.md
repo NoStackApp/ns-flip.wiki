@@ -1,1 +1,140 @@
-TBD
+Creating Templates
+------------------
+See our [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
+
+Note that to create templates, you have to know:
+  1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)
+  2. how to create a ns file and to use an ns template
+  3. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
+
+It will take a bit of effort to generate your first template, but once you get the hang of it it's not that difficult and lets you build powerful tools.
+
+# Use of Handlebars
+`ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package for the sake of basic conditions. For instance, that permits you to check a value in your context and conditionally branch.  
+
+You also have access everywhere to the full list of partials and helpers in the `partials` and `helpers` directories of your template, as explained below.
+
+# Steps to Create a Template
+
+## Create Basic Directories
+Create a new template directory and some basic elements.  For instance:
+```
+TEMPLATE_DIR=~/templates/myTemplate
+
+mkdir $TEMPLATE_DIR
+cd $TEMPLATE_DIR
+mkdir standard
+mkdir partials
+mkdir helpers
+mkdir static
+touch config.yml
+touch generic.hbs
+touch sample.ns.yml
+touch README.md
+```
+Those are the essential ingredients to a template:
+1. `standard` contains a directory which forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
+2. Make sure you understand what Handlebars "partials" are.  The `partials` directory can have any number of subdirectories for the partials.  But, the name of each partial must be unique.  Each partial file should have an '.hbs' extension.
+3. You also should know what Handlebars "helpers" are.  The 'helpers' file should contain any helpers that you create.  Since `ns-flip` is written with typescript, your helpers should be in typescript as well, with a `.ts` extension.
+4. The `static` directory contains any handlebars files used for generating `static` files.
+5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  [NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can use partials and conditionals to generate what you need.]
+6. the `sample.ns.yml` should contain an ns file that will be the initial one received by users of your template.  It should ideally show what your template can do.
+7. The `README.md` file describes the template.
+8. A `config.yml` file tells about the various configurations.
+* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
+* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  NsFront will read in your partials before generating files and you can make reference to them in your template files.
+
+## Build the Standard Files
+1. Select code for a sample app or something from which you want to create a template.  Identify within it the 3 types of files which a template can create:
+   * standard (always show up)
+   * custom static (any generated code base will have a number of them, but the number will vary for each code base)
+   * custom dynamic (code bases will dynamically determine contents based on queries).
+2. append to every standard file (that will appear in every code base generated from your template) an ".hbs" extension.  (E.g. a file named `index.js` becomes `index.js.hbs`.)
+
+[A future version of `ns-flip` may contain a command to do this automatically for you.]
+
+### File identification 
+ At the beginning, you need to insert this line:
+ ```
+// ns__file {{fileInfo}}
+```
+But you could create a partial for it, and call it, e.g.
+```
+{{> START_OF_FILE this}}
+```
+
+Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it into the `partials` dir.  (See the sample template for an example.)
+
+### Marking up the text
+ In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).  As a general rule, 
+
+## Create `config.yml`
+Copy something like this sample into config.yml:
+```
+name: <template name>
+version: 1.0
+category: <Frameworks for usage e.g. React & Nostack>
+
+dirs:
+  components: src/components
+  queries: src/components/source-props
+  custom: src/custom
+
+componentTypes:
+  creation:
+    suffix: CreationForm
+    singular: true
+  list:
+    singular: false
+  single:
+    singular: true
+
+dataFunctionTypes:
+  selectable:
+    components:
+      - list
+      - single
+    requiresSource: true
+    nodeType: selectable
+  constrain:
+    components: null
+  create:
+    components:
+      - list
+      - single
+      - creation
+  use:
+    components:
+      - list
+      - single
+    requiresSource: true
+  property:
+    components:
+      - list
+      - single
+```
+* The three dirs are all relative to the code base generated by users of your app. 
+  ** `components` is where any dynamically generated components will be.  
+  ** `custom` is a place where they can put additional custom code. 
+  ** `queries` is optional if you will be requiring queries to a backend.
+
+* `componentTypes`
+   [More documentation is planned shortly for component types.]
+
+* `dataFunctionTypes`
+   [More documentation is planned shortly for data function types types.]
+
+## Create Static Data Template Files
+Now look at your sample static files.  Create types of files that you will offer and insert an `.hbs` file into standard for each.
+  [More documentation is planned for static types.]
+
+## Create Dynamic Data Template Files
+Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the sample for a model.
+
+   [More documentation is planned shortly for Dynamic Data.]
+
+## Creating Sections
+Devide up your code as much as possible into sections.  Inevitably, your users will sometimes need to replace sections.  The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
+
+## Creating Custom Sections
+Anywhere that styling is used, or anywhere else where you think that custom code is likely to be added, you should insert custom code sections.  It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.
