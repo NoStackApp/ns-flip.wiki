@@ -13,8 +13,8 @@ will install the template at `~/projects/nsBasicTemplate`.
 
 3. Create your starter
 ```
-TEMPLATE_DIR=~/projects/nsBasicTemplate
-STARTER_DIR=~/temp/baseapp4
+TEMPLATE=~/projects/nsBasicTemplate
+STARTER=~/temp/baseapp4
 ns newstarter -t <template> -s <starter>
 ```
 Warning: for some templates, creating the starter can take a while. A template may run a number of steps including installations.
@@ -24,7 +24,7 @@ Note that you should create a new starter any time your template is updated.  Yo
 4. Create a first code base and generate code to it:
 ```
 CODE_DIR=~/temp/multitask4
-ns newcode -c $CODE_DIR -s $STARTER_DIR
+ns newcode -c $CODE_DIR -s $STARTER
 ns generate -c $CODE_DIR
 ```
 
@@ -54,9 +54,9 @@ It will take a bit of effort to generate your first template, but once you get t
 1. Create a new template directory
 2. add your basic directories and files
 ```
-TEMPLATE_DIR=~/templates/myTemplate
+TEMPLATE=~/templates/myTemplate
 
-cd $TEMPLATE_DIR
+cd $TEMPLATE
 mkdir standard
 mkdir partials
 mkdir helpers
