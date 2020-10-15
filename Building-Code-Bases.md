@@ -40,7 +40,7 @@ ns generate -c $CODE
 ```
 Hopefully, your template designer gave you a decent sample to showcase key functionality.
 
-4. Edit the ns file to suit your needs for the code base.  The ns file is a yaml file.  If you have not worked with yaml files, take a minute to [learn YAML](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html). See [NS Files](NS-Files.md) for a guide to the contents.
+4. Edit the ns file to suit your needs for the code base.  The ns file is a yaml file.  If you have not worked with yaml files, take a minute to [learn YAML](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html). See [NS Files](NS-Files) for a guide to the contents.
   
 5. Generate the new code base:
 ```
