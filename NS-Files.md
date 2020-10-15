@@ -13,5 +13,6 @@ The following items can appear there:
 5. **backend**: this key is reserved for various information relevant for code that connects to specific types of servers. Specific examples are described by your template and should be shown in an example.
 6. **inputs**: this entry should also be filled out as specified in the instructions for your template.  The essential function of `inputs` is for information used by template code (specifically handlebars helper functions) to generate your code properly.
 7. **units**: ns divides up interfaces into units. You can see more about them in [Units](Units).
+8. **joins**: a way of combining units. See more about them in [Units](Units).
 
 
