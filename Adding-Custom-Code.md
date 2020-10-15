@@ -1,18 +1,24 @@
 If you have a code base generated from `ns-flip`, you don't need to know much about the tool to use it.  You really only need to run the command `ns test`.
 
 # Getting Started
-Install ns-flip globally:
+1. Install ns-flip globally:
 ```
 $ npm install -g ns-flip
 ```
 
-If you didn't build the code base yourself, you also need to get what's called the "starter" from the one who built it.   You'll need that for running `ns-test` discussed below.
+2. If you didn't build the code base yourself, you also need to get what's called the "starter" from the one who built it.   You'll need that for running `ns-test` discussed below. We'll refer to the code base directory as `<code>`, and the starter directory as `<starter>`.
 
-We'll refer to the code base directory as `<code>`, and the starter directory as `<starter>`.
+3. Make sure that the path of the starter is set correctly in your "ns file" (`<code>/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter>`).  If the path is wrong, simple update it.
 
-Finally, you will have to be sure that the path of the starter is set correctly in your "ns file" (`<code>/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter>`).
+4. Make sure that this test passes:
+```
+$ ns test -c <code>
+```
+If that fails, contact the person who created the code base and tell them.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
 
-Then, you can start coding.  But please read the [rules for custom code](Safe-Custom-Code) first.
+5. Please read the [rules for custom code](Safe-Custom-Code).
+
+Then start coding, remembering to run `ns test -c <code> regularly!
 
 # Safe Custom Code
 You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.  When `ns generate` is called, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly will be lost!
