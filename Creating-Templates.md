@@ -126,12 +126,13 @@ dataFunctionTypes:
 
 ## Create Static Data Template Files
 Now look at your sample static files.  Create types of files that you will offer and insert an `.hbs` file into standard for each.
-  [More documentation is planned for static types.]
+
+See more about declaration of static file types in [Static Files](Static-Files).
 
 ## Create Dynamic Data Template Files
-Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the sample for a model.
+Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
 
-   [More documentation is planned shortly for Dynamic Data.]
+As stated above, the `generic.hbs` is currently used for all generated dynamic files.  That will change soon, but for now you can in fact used conditional branches to handle an endless variety of dynamic files from a single handlebars file.
 
 ## Creating Sections
 Devide up your code as much as possible into sections.  Inevitably, your users will sometimes need to replace sections.  The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
