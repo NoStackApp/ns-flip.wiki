@@ -18,7 +18,7 @@ If that fails, contact the person who created the code base and tell them.  It p
 
 5. Please read the [rules for custom code](Safe-Custom-Code).
 
-Then start coding, remembering to run `ns test -c $CODE regularly!
+Then start coding, remembering to run `ns test -c $CODE` regularly!
 
 # Safe Custom Code
 You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.  When `ns generate` is called, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly will be lost!
