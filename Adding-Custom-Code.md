@@ -8,7 +8,7 @@ $ npm install -g ns-flip
 Then please read the [rules](Safe-Custom-Code) for being certain that your custom changes will be properly preserved.
 
 # Safe Custom Code
-You can change anything in generated code, but if you don't follow these rules for [safe custom code](Safe-Custom-Code), some changes will disappear.  When `ns generate` is called, `ns-flip` saves all of your changes, generates the code again, and then restores your changes to the proper locations. Any code not placed correctly will be lost.
+You can change anything in generated code, but if you don't follow these rules for [safe custom code](Safe-Custom-Code), some changes will disappear.  When `ns generate` is called, `ns-flip` saves all of your changes, generates the code again, and then restores your changes to the proper locations. Any modifications to the code not done correctly will be lost.
 
 Actually, there's a temporary backup directory created when you generate.  Say that your code is in the directory `<code>`.  After running `ns generate -c <code>`, a backup will be created at `<code>.backup`.  So if you accidentally generated without properly testing and correcting your changes, you can retrieve everything from there.  But fair warning: every call to `ns generate -c <code>` wipes out the last backup and creates a new one in its place.
 
