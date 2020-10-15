@@ -17,14 +17,14 @@ Actually, there's a temporary backup directory created when you generate.  Say t
 Fortunately, there's a quick sanity check built into the system: you can test your code to see whether your modifications are safe.
 
 ```
-$ ns test -c <code directory>
+$ ns test -c <code>
 ```
 It is advised to run `ns test` regularly.
 
 ## Understanding Test Results
-If you did not pass the test because of "discrepancies", that means that you have custom code in the wrong locations.  Essentially, the `test` command regenerates your code into the directory `<codeDir>.test`, then compares the contents to your current `<codeDir>`.  There's a `diffs` file in `<codeDir>.test/diffs` showing any discrepancies.  If you understand what's happening, the solutions are usually straightforward, but it may seem confusing at first. 
+If you did not pass the test because of "discrepancies", that means that you have custom code in the wrong locations.  Essentially, the `test` command regenerates your code into the directory `<code>.test`, then compares the contents to your current `<code>`.  There's a `diffs` file in `<code>.test/diffs` showing any discrepancies.  If you understand what's happening, the solutions are usually straightforward, but it may seem confusing at first. 
 
-You may want to learn the basics of `diff` outputs if you haven't already.
+You may want to learn the basics of [diff](https://ss64.com/bash/diff.html) if you haven't already.
 
 The problems (and their likely causes and solutions) are shown below.  They can be one of the following:
 1. There are lines in the generated test code that do not appear in yours.  That would indicate that you removed some code, or that something in the version of your ns-flip is more uptodate than the version used to generate your code.  The solution is to add those lines to your code in the line number indicated, and then to try the test again.
