@@ -1,5 +1,4 @@
-NS Files
---------
+
 The ns file provides meta data that is used to generate a code base.  Your template contains a sample `ns.yml` file that should already exist from the beginning in your `meta` directory.  You can think of it as a config file.
 
 ns stands for [No Stack](https://www.nostack.net/), a company devoted to the philosophy of enabling the majority of a stack to be maintained by others.
