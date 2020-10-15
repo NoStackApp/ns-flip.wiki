@@ -10,7 +10,7 @@ The following types of changes are preserved:
 
 
 # Custom Added Code
-You may insert any code that your app requires within designated locations.  A custom code location is currently specified with commented out delimiters at the beginning and end, as follows:
+You may insert any code that your app requires within *pre-designated* locations.  Please note that you cannot add one yourself that wasn't generated from the template!  A custom code location is currently specified with commented out delimiters at the beginning and end, as follows:
 
 ```
 // ns__custom_start unit: <unit name> comp: <component  name> loc: <location name>
@@ -18,9 +18,9 @@ You may insert any code that your app requires within designated locations.  A c
 // ns__custom_end unit: <unit name> comp: <component  name> loc: <location name>
 ```
 
-That code should be replaced completely after a generation, and is ideal.  If you feel a need to add custom code somewhere else in a file, contact info@pivotate.com and specify the file and location, showing the code that you want to add.  We are actively adding the custom locations currently.
+That code should be replaced completely after a generation, and is ideal.  If you feel a need to add custom code somewhere else in a file, contact your template maintainer and explain why you think that a custom section should be designated in the precise file and location.
 
-Please understand that code outside of the custom locations will not persevere through a regeneration of the code.
+Please understand that code outside of the custom locations will **not persevere** through a regeneration of the code.
 
 # Replacement Code
 The files contain several sections which can be replaced by your own code.  They are currently designated as follows:
