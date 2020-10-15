@@ -53,4 +53,4 @@ You can put whatever you’d like in the custom folder.  Just realize that the m
 # Requesting Other Options
 If you want a modification that you cannot do in the ways indicated above, you should look into why. If someone else generated the code base, you may start by asking them, because it could be that your change is controlled from the ns file, which they (or you perhaps) could update.  Alternatively, it's very likely that the template maintainer would be willing and able to modify the template, because it can be hard to anticipate where to add designated custom code locations and to mark sections likely to be modified.  So ask them!
 
-If you think that there's a need to modify `ns-flip` to allow something new, please don't be shy.  [Open and issue](https://github.com/NoStackApp/ns-flip/issues) and let us know!
+If you think that there's a need to modify `ns-flip` to allow something new, please don't be shy.  [Open an issue](https://github.com/NoStackApp/ns-flip/issues) and let us know!
