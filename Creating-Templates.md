@@ -1,5 +1,3 @@
-Creating Templates
-------------------
 See our [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
 
 Note that to create templates, you have to know:
