@@ -1,7 +1,6 @@
 Safe Custom Code
 ------------------------
-Your changes need to follow the guidelines below to be preserved even after a regeneration.  If you have a problem with doing so, please contact us at info@pivotate.com with any issues or requests.
- 
+Your changes need to follow the guidelines below for your modifications to be preserved even after a regeneration of the code base.
 
 The following types of changes are preserved:
 1. Code in Designated Custom Locations
@@ -48,5 +47,11 @@ Note that removing code is also possible, by simply creating an empty replacemen
 
 # Custom Files
 
-There is a designated folder, usually `src/custom`, for your own code.  You can do whatever you’d like there.  Just realize that the more you change from generated code the more fragile the changes will be, so the general rule is that it’s better to stick to the generated components if you can.
+There is a designated folder, usually `src/custom`, for your own code. The folder is specified in a template.  If you're not sure where it is, you can ask the one who built your code base. 
 
+You can put whatever you’d like in the custom folder.  Just realize that the more you change from generated code the more fragile the changes will be, so the general rule is that it’s better to stick to the generated components as much as you can.
+
+# Requesting Other Options
+If you want a modification that you cannot do in the ways indicated above, you should look into why. If someone else generated the code base, you may start by asking them, because it could be that your change is controlled from the ns file, which they (or you perhaps) could update.  Alternatively, it's very likely that the template maintainer would be willing and able to modify the template, because it can be hard to anticipate where to add designated custom code locations and to mark sections likely to be modified.  So ask them!
+
+If you think that there's a need to modify `ns-flip` to allow something new, please don't be shy.  [Open and issue](https://github.com/NoStackApp/ns-flip/issues) and let us know!
