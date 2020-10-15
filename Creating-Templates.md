@@ -44,7 +44,7 @@ Those are the essential ingredients to a template:
 
 ## Build the Standard Files
 1. Select code for a sample app or something f* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
-* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  NsFront will read in your partials before generating files and you can make reference to them in your template files.
+* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  `ns-flip` will read in your partials before generating files and you can make reference to them in your template files.
 rom which you want to create a template.  Identify within it the 3 types of files which a template can create:
    * standard (always show up)
    * custom static (any generated code base will have a number of them, but the number will vary for each code base)
