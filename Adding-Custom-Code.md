@@ -29,16 +29,19 @@ $ ns test -c <code>
 It is advised to run `ns test` regularly.
 
 ## Understanding Test Results
-If you did not pass the test because of "discrepancies", that means that you have custom code in the wrong locations.  Essentially, the `test` command regenerates your code into the directory `<code>.test`, then compares the contents to your current `<code>`.  There's a `diffs` file in `<code>.test/diffs` showing any discrepancies.  If you understand what's happening, the solutions are usually straightforward, but it may seem confusing at first. 
+If you did not pass the test because of "discrepancies", that means that you have custom code in the wrong locations.  Essentially, the `test` command regenerates your code into the directory `<code>.test`, then compares the contents to your current `<code>`.  There's a `diffs` file in `<code>.test/diffs` showing any discrepancies.  If you understand what's happening, the solutions to reported discrepancies are usually straightforward.  But it may seem confusing at first. 
 
-You may want to learn the basics of [diff](https://ss64.com/bash/diff.html) if you haven't already.
+If you haven't worked with diff, you may want to [learn the basics](https://ss64.com/bash/diff.html).
 
-The problems (and their likely causes and solutions) are shown below.  They can be one of the following:
+### Using Current Code
+Please note that it your code base must be current, or `ns test` will not work properly.  By a current code base, we mean that `ns generate` was last run with the same `<starter>` and ns file that you have.  
+
+Any time the ns file (`<code>/meta/ns.yml`) changes or the contents of your `<starter>` change, you should run `ns generate -c <code>`.   If you don't know what that means, ask the person who built your code base, or check out [building code bases](Building-Code-Bases).  You might also be sure that you and the one who built your code base are both using the latest version of `ns-flip`, in the unlikely event that there were any breaking changes.
+
+### Types of Discrepancies
+Types of reported discrepancies (and their likely causes and solutions) are shown below.
 1. Your code has files that don't appear in the generated code.  You need to move them to the [custom directory](Safe-Custom-Code#custom-files).
-2. The generated code has files that don't appear in your code. The most likely reason is that someone deleted some files. The solution is just to add them back from the `<code>.test` directory. But, it could be that your code base was not current, or that your "starter" is not current.  Any time the ns file (`<code>/meta/ns.yml`) changes or the  By not current, we mean that someone should have run `ns generate -c <code>` after:
-* changing the contents of the "starter"
-* changing the contents of the ns file (`<code>/meta/ns.yml`).
-Any time you change either one, you should call `ns generate` to update the code.  If you don't know what that means, ask the person who built your code base, or check out [building code bases](Building-Code-Bases).  You might also be sure that you're using the latest version of 
+2. The generated code has files that don't appear in your code. The most likely reason is that someone deleted some files. The solution is just to add them back from the `<code>.test` directory. 
 3. Lines in the generated test code that do not appear in yours.  That would indicate that you removed some code, or that something in the version of your ns-flip is more uptodate than the version used to generate your code.  The solution is to add those lines to your code in the line number indicated, and then to try the test again.
 4. Your code has lines not in the generated code.  That usually indicates that you added code in places not permitted in the code.  You need to insert all of your custom code in ns-custom areas, or to replace a section of the generated code using the "replacement" delimiter.  It's always preferred to place code into a custom area rather than replacing, but if you must then replacement works.  
 5. Your code is simply different.  That situation can arise from one of two situations:
