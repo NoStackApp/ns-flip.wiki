@@ -1,5 +1,3 @@
-Customizing Generated Code
---------------------
 If you have a code base generated from `ns-flip`, you don't need to know much to use it.
 
 # Getting Started
@@ -7,18 +5,17 @@ Install ns-flip globally:
 ```
 $ npm install -g ns-flip
 ```
-Then please read the [rules](Safe-Custom-Code) for being certain that your code will be properly preserved.
+Then please read the [rules](Safe-Custom-Code) for being certain that your custom changes will be properly preserved.
 
 # Safe Custom Code
 You can change anything in generated code, but if you don't follow these rules for [safe custom code](Safe-Custom-Code), some changes will disappear.  When `ns generate` is called, `ns-flip` saves all of your changes, generates the code again, and then restores your changes to the proper locations. Any code not properly designated will be lost.
 
-Actually, there's a `<code path>.backup` directory created when you generate.  So if you accidentally generated without properly testing your changes, you can always retrieve them from there.  But fair warning: every generation wipes out the last backup and creates a new one in its place.
+Actually, there's a temporary backup directory created when you generate.  Say that your code is in the directory `<code>`.  After running `ns generate -c <code>`, a backup will be created at `<code>.backup`.  So if you accidentally generated without properly testing and correcting your changes, you can retrieve everything from there.  But fair warning: every call to `ns generate -c <code>` wipes out the last backup and creates a new one in its place.
 
 # Using `ns test`
 
-Fortunately, there's a quick sanity check built into the system.  To get started, 
+Fortunately, there's a quick sanity check built into the system: you can test your code to see whether your modifications are safe.
 
-Then you can test your code for compatibility with the rules for custom code whenever you'd like:
 ```
 $ ns test -c <code directory>
 ```
