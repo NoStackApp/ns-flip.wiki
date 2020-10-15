@@ -1,4 +1,4 @@
-Your changes need to follow the guidelines below for your modifications to be preserved even after a regeneration of the code base.
+Your changes need to follow the guidelines below for your modifications to be preserved permanently. You need to understand them, and to test your code regularly using `ns test -c <code>`.
 
 The following types of changes are preserved:
 1. Code in Designated Custom Locations
