@@ -52,8 +52,9 @@ Types of reported discrepancies (and their likely causes and solutions) are show
 
 3. **Lines in the generated test code do not appear in yours**.  That would indicate that you removed some code.  The solution is to add those lines to your code in the line number indicated, and then to try the test again. To remove code properly, you need to replace an entire designated section with an empty version, as explained in [Replacement Code](Safe-Custom-Code#replacement-code).  If no appropriate section exists, you may have to replace a larger section.  You probably should also contact the template maintainer and suggest adding a new section if you think that the removal would be needed in a number of code bases.
 
-4. **Your code has lines not in the generated code**.  That usually indicates that you added code in places not permitted in the code.  You need to insert all of your custom code in ns-custom areas, or to replace a section of the generated code using the "replacement" delimiter.  It's always preferred to place code into a custom area rather than replacing, but if you must then replacement works.  
-5. **Your code is simply different**.  That situation can arise from one of two situations:
+4. **Your code has lines not in the generated code**.  That usually indicates that you added code in places not permitted in the code.  You need to insert all of your custom code in designated [custom code sections](Safe-Custom-Code#custom-added-code), or to [replace a section](Safe-Custom-Code#replacement-code) of the generated code using the `replacement` delimiter.  It's always preferred to place code into a custom area rather than replacing, but if you must then replacement works.  
+
+5. **Your code is simply different**.  That situation may arise from one of two situations:
 
      (a) Linting discrepancies.  You may simply need to lint your code and remove linting errors.  For instance, it could be that your code using a double quote and the generated code uses a single quote. Hopefully your code base has a proper linting file and maybe even is running something automatic like prettier.
 
