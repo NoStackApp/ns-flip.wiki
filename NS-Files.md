@@ -12,7 +12,7 @@ The following items can appear there:
 4. **starter**: the directory of the starter that you used.   That is also set automatically, but if you decide to use a new starter (to update your code base after changing or updating your template) then you should manually change the value of starter and then call `ns generate`.
 5. **backend**: this key is reserved for various information relevant for code that connects to specific types of servers. Specific examples are described by your template and should be shown in an example.
 6. **inputs**: this entry should also be filled out as specified in the instructions for your template.  The essential function of `inputs` is for information used by template code (specifically handlebars helper functions) to generate your code properly.
-7. **units**: ns divides up interfaces into units. You can see more about them in [Units](Units).
+7. **units**: ns divides dynamic data interfaces into units. You can see more about them in [Units](Units).
 8. **joins**: a way of combining units. See more about them in [Units](Units).
 
 
