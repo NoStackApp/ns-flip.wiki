@@ -39,6 +39,13 @@ Please note that, even though your replacement will be preserved, that doesn't m
 // ns__end_replacement <location name>
 ```
 
+Note that removing code is also possible, by simply creating an empty replacement section:
+```
+// ns__start_replacement <location name>
+// ns__end_replacement <location name>
+```
+
+
 # Custom Files
 
 There is a designated folder, usually `src/custom`, for your own code.  You can do whatever you’d like there.  Just realize that the more you change from generated code the more fragile the changes will be, so the general rule is that it’s better to stick to the generated components if you can.
