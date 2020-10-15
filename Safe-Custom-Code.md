@@ -1,5 +1,3 @@
-Safe Custom Code
-------------------------
 Your changes need to follow the guidelines below for your modifications to be preserved even after a regeneration of the code base.
 
 The following types of changes are preserved:
