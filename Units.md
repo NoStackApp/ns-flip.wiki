@@ -1,9 +1,11 @@
 You can ignore this section altogether if your template does not support dynamic data.  (Or if your own code base does not use that capability.)  But if you expect to use queries, you will probably need to add at least one unit to your ns file. 
 
 # Intro
-A _unit_ is a building block for a dynamic UI.  It's typically a query to the back end.
+An `ns.yml` for an app contains the `units` section.
 
-An `ns.yml` for an app contains the `units` section. It is an object of units, each of which contains a `hierarchy` of data types.  
+A unit is a building block for a dynamic UI.  It's typically a query to the back end.  Each unit contains:
+* a `hierarchy` of data types, where each data type appears only once.
+* possibly other key values used by specific templates.
 
 Here's a typical unit specification in the `ns.yml` file:
 ```
@@ -13,20 +15,28 @@ Here's a typical unit specification in the `ns.yml` file:
     hierarchy:
       constrain#seller:
           create#product:
-              create#spec:
-                  create#details: nullCreating a 
+              create#spec:by 
+                  create#details: null
               create#location: null
 ```
-A `slug` may be used in some templates, for instance to create a filename.  The `highestComponent` also may be needed.  Your template should tell you in such a case.
 
-The main thing to specify is the hierarchy.  Every unit is based upon a hierarchy of data types.
+# Hierarchy
+The hierarchy is a simple yaml hierarchy where each key is a data type string.
 
-First note that every string to describe a data type contains a pound sign ('#") as a delimiter.  
+Each data type string contains a prefix followed by a pound sign and the name of the type.  The prefix is the [data function type](#data-function-types).
 
-* To the left of the pound sign is the name of a type of data node permitted by the template.  In this case, the template allows for at least 2 types of data nodes: `constrain` and `create`.  (The template specifies types of files generated for each.).  
-* To the right of the pound sign is the name of the data type.  
+## Data Types
+Each hierarchy is created from data types.  The value for each type is it's children, or `null` if it has no children.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
 
-Each data type in the hierarchy contains as a value it's children.  If there are no children, the value is `null`.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
+## Data Function Types
+The data function types tell what is to be done with the data type in the given unit.  For instance, "create" might mean that the user has the right to create one. For instance, a `product` can be created for a `seller` in this case. A common data function type is "constrain".  That means that the type is used to constrain the query, rather than showing up in the returned data.  In this case, the `seller` is constraining the data returned, so that data will only show for a given selected seller.
+
+Each data function type is defined by the template.  Your template should contain a list of data function types that you can use. The template specifies types of files generated for each, and contains specific file templates that are used to generate them when you call `ns generate -c $CODE`. 
+
+# Template Specific Key Values.
+
+A `slug` may be used in some templates, for instance to create a filename.  The `highestComponent` also may be needed.  The README of your template should tell you in such a case.
+
 
 An important constraint is that in a given unit's hierarchy each data type appears **only once**.  
 
@@ -71,7 +81,7 @@ To start, you can try producing something with just strings.  In addition to the
     properties:
         done:
             dataType: boolean
-```makecode
+```
 
 # Joins 
 More complex interfaces can be built with joining units, which provides complete querying expressive power if the template is used for connecting to an actual backend.
