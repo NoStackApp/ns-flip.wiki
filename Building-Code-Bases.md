@@ -1,5 +1,3 @@
-Building Code Bases with Templates
------------------------------------
 # Getting started
 1. Install the cli:
 ```
