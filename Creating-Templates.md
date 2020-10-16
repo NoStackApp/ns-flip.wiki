@@ -1,33 +1,78 @@
-See our [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
+It may take a bit of effort to generate your first template, but once you get the hang of it you can do it fairly quickly.
 
-Note that to create templates, you have to know:
-  1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)
-  2. how to create a [ns file](NS-File) and to use an ns template
-  3. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
+# What You'll have to know
+  1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)  Check out [Handlebars in `ns-flip`](Handlebars-in-ns-flip) for what you can do.
+  2. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
+  3. how to create a [ns file](NS-File) and use an ns template so that you can create your sample ns file.
 
-It may take a bit of effort to generate your first template, but once you get the hang of it it's not that difficult.
-
-# Use of Handlebars
-`ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package for the sake of basic conditions. For instance, that permits you to check a value in your context and conditionally branch.  
-
-You also have access everywhere to the full list of partials and helpers in the `partials` and `helpers` directories of your template, as explained below.
+Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemplate).
 
 # Steps to Create a Template
-Here's a recommended approach to create your first template. `ns-flip` may create a command to help prompt you through the process.
-1. find a sample code body that you'd like to use as a basis for a template.  We will call its directory `$SAMPLE`.
-2. come up with a list of programs that you executed to generate it (e.g. create-react-app) and any other packages that would have to be installed.  Install them in a folder `$TEMPLATE`. Record the list precisely--it will become a part of your template inside of the `config.yml` file.
-3. `diff` the directories (excluding `node_modules`) and create a list of files.
+Here's a recommended approach to create your first template. We plan to provide a command soon for `ns-flip` to prompt you through the process. 
+\
+[Note: this documentation is actively under construction. By next week, we should have the details flushed out fully.]
+
+1. Install the cli:
+```
+npm i -g ns-flip
+```
+1. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE`.
+2. [Create the basic directories](#create-basic-directories)
+3. Edit your config file `$TEMPLATE/config.yml`. Create a `` and follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
+4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/starters/starter`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.
+2. [Build the Standard Directory](#build-the-standard-directory) with all of the standard files
+3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
 4. from that list, [classify each file](#classifying-files) as standard, custom static or custom dynamic.
-5. [Create the basic directories](#create-basic-directories)
-6. [Build the Standard Directory](#build-the-standard-irectory) with all of the standard files
 7. Build the Static Directory with the static files
 8. Subdivide the dynamic files into standard sections and develop partials for each section, using conditional branching based on classification of the files needed, which will be contained in the context
-9. Create the Config file (`config.yml).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
+9. [Create the Config file](#create-configyml) (`config.yml).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
 10. Go through the files in the `standard`, `static`, and `partials` directories and add designated custom code locations based on your best guess of where it would be useful, and in addition make sure that almost everything is contained in sections to allow for replacement as needed.
-11. Create a sample ns file.
+11. Create a sample [ns file](NS-File).
 12. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
-
+13. [Create a README file](#create-a-readme-file).
 The rest of this page expands on some details from the above list.
+
+## Create Basic Directories
+Define a `$TEMPLATE` directory e.g.
+```
+TEMPLATE=~/templates/myTemplate
+```
+
+Create a new template directory and some basic elements:
+```
+mkdir $TEMPLATE
+cd $TEMPLATE
+mkdir standard
+mkdir partials
+mkdir helpers
+mkdir static
+touch config.yml
+touch generic.hbs
+touch sample.ns.yml
+touch README.md
+```
+
+Those are the essential ingredients to a template:
+1. `standard` contains a directory which forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
+2. See [partials](Handlebars-in-ns-flip#partials) for an understanding of the `partials` directory. 
+3. See [helpers](Handlebars-in-ns-flip#helpers) for an understanding of the `helpers` directory.
+4. The `static` directory contains any handlebars files used for generating `static` files.
+5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
+6. the `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
+7. The `README.md` file describes the template.
+8. A `config.yml` file tells about the various configurations.
+
+## Placeholder Creation
+`ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  It's like `create-react-app` for a React application.  
+
+A big goal of `ns-flip` is to let you have the latest of everything in your stack, so we encourage this approach rather than providing a hardcoded `package.json` file. On the debit side, you need to be sure to update any code if conflicts arise with the latest versions of packages used.
+
+You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml).
+
+There are three keys under `placeholderAppCreation`:
+1. **`preCommands`** These get executed automatically in the order that you place them. A `title` will show up when your template user watches the progress from the command prompt.  `file` is the name of the command or bash script that you want to execute.  (Note: `npx` is used in the sample because it's better to get the latest version of a tool just in that session.)  `arguments` is of course the list of arguments passed in to the command.
+2. **`mainInstallation`** This is an array of packages that get installed by `npm`.
+3. **`devInstallation`** An array of packages that get installed by `npm` for dev.
 
 ## Classifying Files
 `ns-flip` supports any combination of three types of files:
@@ -41,32 +86,6 @@ If the classification confuses you, ask these 2 question?
 [2] Will the number of this type of file be known without a dynamic query to a server?
     Is so, then it's static.  Otherwise, it's dynamic.
 
-
-## Create Basic Directories
-Create a new template directory and some basic elements.  For instance:
-```
-TEMPLATE_DIR=~/templates/myTemplate
-
-mkdir $TEMPLATE_DIR
-cd $TEMPLATE_DIR
-mkdir standard
-mkdir partials
-mkdir helpers
-mkdir static
-touch config.yml
-touch generic.hbs
-touch sample.ns.yml
-touch README.md
-```
-Those are the essential ingredients to a template:
-1. `standard` contains a directory which forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
-2. Make sure you understand what Handlebars "partials" are.  The `partials` directory can have any number of subdirectories for the partials.  But, the name of each partial must be unique.  Each partial file should have an '.hbs' extension.
-3. You also should know what Handlebars "helpers" are.  The 'helpers' file should contain any helpers that you create.  Since `ns-flip` is written with typescript, your helpers should be in typescript as well, with a `.ts` extension.
-4. The `static` directory contains any handlebars files used for generating `static` files.
-5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  [NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can use partials and conditionals to generate what you need.]
-6. the `sample.ns.yml` should contain an ns file that will be the initial one received by users of your template.  It should ideally show what your template can do.
-7. The `README.md` file describes the template.
-8. A `config.yml` file tells about the various configurations.
 
 ## Build the Standard Directory
 1. Select code for a sample app or something f* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
@@ -165,3 +184,12 @@ Devide up your code as much as possible into sections.  Inevitably, your users w
 
 ## Creating Custom Sections
 Anywhere that styling is used, or anywhere else where you think that custom code is likely to be added, you should insert custom code sections.  It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.
+
+# Create a README File
+As of today, your README is the way that template users will know what to put into their ns file.  (An automatically generated file in the `meta` directory is also planned.)  So you need to be sure to tell them minimally:
+* Data Type Categories
+* Required Inputs
+* Anything else they should know to get the template to work.
+
+Here is a (sample README)[https://github.com/YizYah/basicNsFrontTemplate/blob/master/README.md]
+
