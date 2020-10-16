@@ -24,7 +24,7 @@ npm i -g ns-flip
 3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
 4. from that list, [classify each file](#classifying-files) as standard, custom static or custom dynamic.
 7. Build the Static Directory with the static files
-8. Subdivide the dynamic files into standard sections and develop partials for each section, using conditional branching based on classification of the files needed, which will be contained in the context
+8. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
 9. [Create the Config file](#create-configyml) (`config.yml).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
 10. Go through the files in the `standard`, `static`, and `partials` directories and add designated custom code locations based on your best guess of where it would be useful, and in addition make sure that almost everything is contained in sections to allow for replacement as needed.
 11. Create a sample [ns file](NS-File).
