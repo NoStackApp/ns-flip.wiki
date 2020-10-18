@@ -16,16 +16,23 @@ Here's a recommended approach to create your first template. We plan to provide 
 ```
 npm i -g ns-flip
 ```
-1. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE`.
-2. [Create the basic directories](#create-basic-directories)
-3. Edit your config file `$TEMPLATE/config.yml`. Create a `` and follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
-4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/starters/starter`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.
+2. set up a few directories to simplify following these instructions:
+```
+mkdir ~/ns
+mkdir ~/ns/templates
+mkdir ~/ns/samples
+mkdir ~/ns/starters
+```
+2. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/ns/samples/latest`.
+2. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](#create-basic-directories)
+3. Edit your config file `$TEMPLATE/config.yml`. Follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
+4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/starter`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.
 2. [Build the Standard Directory](#build-the-standard-directory) with all of the standard files
 3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
 4. from that list, [classify each file](#classifying-files) as standard, custom static or custom dynamic.
 7. Build the Static Directory with the static files
 8. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
-9. [Create the Config file](#create-configyml) (`config.yml).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
+9. [Create the Config file](Config-File.md#creating-a-new-config-file).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
 10. Go through the files in the `standard`, `static`, and `partials` directories and add designated custom code locations based on your best guess of where it would be useful, and in addition make sure that almost everything is contained in sections to allow for replacement as needed.
 11. Create a sample [ns file](NS-File).
 12. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
@@ -34,11 +41,11 @@ The rest of this page expands on some details from the above list.
 
 ## Create Basic Directories
 Define a `$TEMPLATE` directory e.g.
-```
+```/home/yisroel/projects/api.wiki/scripts/scriptData/branches.json
 TEMPLATE=~/templates/myTemplate
 ```
 
-Create a new template directory and some basic elements:
+Create a new template directory and some basic elements.  [Make sure the parent directory for $TEMPLATE exists before calling this in bash.]
 ```
 mkdir $TEMPLATE
 cd $TEMPLATE
@@ -60,7 +67,7 @@ Those are the essential ingredients to a template:
 5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
 6. the `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
 7. The `README.md` file describes the template.
-8. A `config.yml` file tells about the various configurations.
+8. The [config file](Config-File.md) `config.yml` file tells about the various configurations.
 
 ## Placeholder Creation
 `ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  It's like `create-react-app` for a React application.  
@@ -112,67 +119,6 @@ Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it
 
 ### Marking up the text
  In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).  As a general rule, 
-
-## Create `config.yml`
-Copy something like this sample into config.yml:
-```
-name: <template name>
-version: 1.0
-category: <Frameworks for usage e.g. React & Nostack>
-
-dirs:
-  components: src/components
-  queries: src/components/source-props
-  custom: src/custom
-
-componentTypes:
-  creation:
-    suffix: CreationForm
-    singular: true
-  list:
-    singular: false
-  single:
-    singular: true
-
-dataFunctionTypes:
-  selectable:
-    components:
-      - list
-      - single
-    requiresSource: true
-    nodeType: selectable
-  constrain:
-    components: null
-  create:
-    components:
-      - list
-      - single
-      - creation
-  use:
-    components:
-      - list
-      - single
-    requiresSource: true
-  property:
-    components:
-      - list
-      - single
-```
-* The three dirs are all relative to the code base generated by users of your app. 
-  ** `components` is where any dynamically generated components will be.  
-  ** `custom` is a place where they can put additional custom code. 
-  ** `queries` is optional if you will be requiring queries to a backend.
-
-* `componentTypes`
-   [More documentation is planned shortly for component types.]
-
-* `dataFunctionTypes`
-   [More documentation is planned shortly for data function types types.]
-
-## Create Static Data Template Files
-Now look at your sample static files.  Create types of files that you will offer and insert an `.hbs` file into standard for each.
-
-See more about declaration of static file types in [Static Files](Static-Files).
 
 ## Create Dynamic Data Template Files
 Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
