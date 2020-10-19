@@ -20,23 +20,54 @@ npm i -g ns-flip
 ```
 mkdir ~/ns
 mkdir ~/ns/templates
-mkdir ~/ns/samples
 mkdir ~/ns/starters
 ```
-2. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/ns/samples/latest`.
+2. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
 2. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](#create-basic-directories)
-3. Edit your config file `$TEMPLATE/config.yml`. Follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
-4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/starter`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.
-2. [Build the Standard Directory](#build-the-standard-directory) with all of the standard files
-3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
-4. from that list, [classify each file](#classifying-files) as standard, custom static or custom dynamic.
-7. Build the Static Directory with the static files
-8. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
-9. [Create the Config file](Config-File.md#creating-a-new-config-file).  Add the list of programs from step 2 as `placeholderAppCreation.preCommands` and the list of installed packages as `placeholderAppCreation.mainInstallation` and `.devInstallation` (see the [sample template](https://github.com/YizYah/basicNsFrontTemplate) for a model. 
-10. Go through the files in the `standard`, `static`, and `partials` directories and add designated custom code locations based on your best guess of where it would be useful, and in addition make sure that almost everything is contained in sections to allow for replacement as needed.
-11. Create a sample [ns file](NS-File).
-12. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
-13. [Create a README file](#create-a-readme-file).
+3. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
+ ```
+codeName: <SampleName>
+
+template:
+  dir: <$TEMPLATE>
+  name: <TemplateName>
+  version: 1.0
+
+```
+ Follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
+4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/latest`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.  You should get this:
+```
+? ns newstarter -t $TEMPLATE -s $STARTER
+  ✔ Create Starter Directory
+  ✔ Execute Pre-Commands
+  ✔ Install General Packages...
+  ✔ Install Dev Packages...
+  ✔ Add Meta-Data
+```
+3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
+```
+diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
+```
+You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  But note any new files in `$SAMPLE` and files that are changed.
+
+Here's a very short example:
+```
+Only in /home/yisroel/ns/starters/latest/: meta
+Only in /home/yisroel/ns/samples/latest/src/commands: push.ts
+Only in /home/yisroel/ns/samples/latest/src: pushChanges.ts
+```
+
+4. from the list of new or changed files, [classify each file](#classifying-files) as standard, custom static or custom dynamic, or not related to the template.
+
+In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the the template.
+
+5. Follow the instructions in [Build the Standard Directory](#build-the-standard-directory) with all of standard files.
+6. Follow the instructions in [Create Statuc Data Types](#create-static-data-types) with the static files.
+7. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
+8. [Make the dynamic files customizable](#making-files-customizable).
+9. Create a sample [ns file](NS-File).
+10. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
+11. [Create a README file](#create-a-readme-file).
 The rest of this page expands on some details from the above list.
 
 ## Create Basic Directories
@@ -87,24 +118,24 @@ There are three keys under `placeholderAppCreation`:
 * **custom static**: the number of files will vary from code base to code base, but are static.
 * **custom dynamic**: the number of files will vary even within a single code base, being determined dynamically.
 
-If the classification confuses you, ask these 2 question?
+If the classification of files in a sample code base that you are templating confuses you, ask these 3 questions.
 [1] Is exactly one of this file going to be in every generated code base?
     If so, then its standard.
-[2] Will the number of this type of file be known without a dynamic query to a server?
+[2] Will the template help to generate this file, or is it purely related to the custom logic (e.g. business logic) of the code base?
+   If it's purely custom logic, then it's not relevant to the template, and it should be placed into the `custom` directory.
+[3] Will the number of this type of file be known without a dynamic query to a server?
     Is so, then it's static.  Otherwise, it's dynamic.
 
-
 ## Build the Standard Directory
-1. Select code for a sample app or something f* a `fileTemplates` directory containing handlebars templates for the standard files. Files should have an `.hbs` extension.  
-* An optional `partials` directory containing handebars partials files.  As with `fileTemplates, you can add any number of subdirectories.  `ns-flip` will read in your partials before generating files and you can make reference to them in your template files.
-rom which you want to create a template.  Identify within it the 3 types of files which a template can create:
-   * standard (always show up)
-   * custom static (any generated code base will have a number of them, but the number will vary for each code base)
-   * custom dynamic (code bases will dynamically determine contents based on queries).
-2. append to every standard file (that will appear in every code base generated from your template) an ".hbs" extension.  (E.g. a file named `index.js` becomes `index.js.hbs`.)
+The `standard` directory gets reproduced into a starter by `ns-flip`.  It consists of a hierarchy of subdirectories and handlebars files.
 
-[A future version of `ns-flip` may contain a command to do this automatically for you.]
+The handlebars files should contain the name of the file to generate with an appended `.hbs` extension (for instance, `App.jsx.hbs` will generate an `App.jsx` file.
 
+1. copy the directories needed to reach all standard files.  
+2. Copy each standard file into the directory needed, remembering to append `.hbs`.
+3. You can then [make them customizable](#making-files-customizable).
+
+## Making Files Customizable
 ### File identification 
  At the beginning, you need to insert this line:
  ```
@@ -118,7 +149,50 @@ But you could create a partial for it, and call it, e.g.
 Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it into the `partials` dir.  (See the sample template for an example.)
 
 ### Marking up the text
- In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).  As a general rule, 
+ In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).  As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  But of course common sense is the best guide.  Some parts of the code would be dangerous to expose to replacement.
+ 
+ ### Default Code
+ `ns-flip` does not have a separate delimiter for a default section, because you can achieve the same effect by placing a custom delimiter around the default text.
+ 
+ For instance, if you want the following to be a default styling:
+ ```
+  margin: 2em;
+  padding: 1.5em;
+  border: none;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+```
+You can simply turn it into a custom region:
+```
+  // ns__custom_start unit: Foo, comp: NyForm, loc: styling
+  // change styling here
+  margin: 2em;
+  padding: 1.5em;
+  border: none;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+  // ns__custom_end unit: Foo, comp: MyForm, loc: styling
+```
+## Create Static Data Types
+If your sample that you are templating has a type of file that you want to allow your users to specify statically, do the following:
+1. Take a sample copy it to the `static` file as a handlebars file (a name for the abstracted type with a `.hbs` suffix).  For instance, if `$SAMPLE/src/commands/push.ts`) could be called a `command`, then you could create a `$TEMPLATE/static/command.hbs` file from it.
+2. add the name under `static` to the config file:
+```
+static:
+  command:
+    suffix: '.ts'
+```  
+3. make sure that you've got a `static` directory in `dirs` e.g.:
+```
+dirs:
+  static: src/static
+``` 
+4. You can modify the handlebars file to make it customizable, and also to use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.
+
+## Create Dynamic Data Template Files
+Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
+
+
 
 ## Create Dynamic Data Template Files
 Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
