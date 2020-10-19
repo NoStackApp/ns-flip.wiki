@@ -22,9 +22,9 @@ mkdir ~/ns
 mkdir ~/ns/templates
 mkdir ~/ns/starters
 ```
-2. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
-2. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](#create-basic-directories)
-3. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
+3. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
+4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](#create-basic-directories)
+5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
  ```
 codeName: <SampleName>
 
@@ -35,7 +35,7 @@ template:
 
 ```
  Follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
-4. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/latest`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.  You should get this:
+6. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/latest`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.  You should get this:
 ```
 ? ns newstarter -t $TEMPLATE -s $STARTER
   ✔ Create Starter Directory
@@ -44,7 +44,7 @@ template:
   ✔ Install Dev Packages...
   ✔ Add Meta-Data
 ```
-3. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
+7. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
 ```
 diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
 ```
@@ -57,17 +57,17 @@ Only in /home/yisroel/ns/samples/latest/src/commands: push.ts
 Only in /home/yisroel/ns/samples/latest/src: pushChanges.ts
 ```
 
-4. from the list of new or changed files, [classify each file](#classifying-files) as standard, custom static or custom dynamic, or not related to the template.
+8. from the list of new or changed files, [classify each file](#classifying-files) as standard, custom static or custom dynamic, or not related to the template.
 
 In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the the template.
 
-5. Follow the instructions in [Build the Standard Directory](#build-the-standard-directory) with all of standard files.
-6. Follow the instructions in [Create Statuc Data Types](#create-static-data-types) with the static files.
-7. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
-8. [Make the dynamic files customizable](#making-files-customizable).
-9. Create a sample [ns file](NS-File).
-10. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
-11. [Create a README file](#create-a-readme-file).
+9. Follow the instructions in [Build the Standard Directory](#build-the-standard-directory) with all of standard files.
+10. Follow the instructions in [Create Statuc Data Types](#create-static-data-types) with the static files.
+11. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
+12. [Make the dynamic files customizable](#making-files-customizable).
+13. Create a sample [ns file](NS-File).
+14. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
+15. [Create a README file](#create-a-readme-file).
 The rest of this page expands on some details from the above list.
 
 ## Create Basic Directories
