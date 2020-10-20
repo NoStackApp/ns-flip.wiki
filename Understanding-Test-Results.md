@@ -21,7 +21,7 @@ $ ns test -c $CODE
 It is advised to run `test` regularly.
 
 # WARNING: Using Current Code
-Please note that it your code base must be current, or `test` will not work properly.  By a current code base, we mean that `generate` was last run with the same `$STARTER` and ns file that you have.  
+Please note that your code base must be current, or `test` will not work properly.  By a current code base, we mean that `generate` was last run with the same `$STARTER` and ns file that you have.  
 
 Whenever the ns file (`$CODE/meta/ns.yml`) changes or the contents of your `$STARTER` change, you should run `ns generate -c $CODE`.   If you don't know what that means, ask the person who built your code base, or check out [building code bases](Building-Code-Bases).  You might also be sure that you and the one who built your code base are both using the latest version of `ns-flip`, in the unlikely event that there were any breaking changes.
 

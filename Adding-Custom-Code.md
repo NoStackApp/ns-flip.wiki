@@ -5,7 +5,7 @@ If you have a code base generated from `ns-flip`, you don't need to know much ab
     * your code base (we'll call it `$CODE`)
     * the _starter_ from the one who built it (we'll call it `$STARTER`).  The starter was derived from a template, and you will need it to test your custom code.
 
-2. Modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, simple update it to `$STARTER`.
+2. Modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory specified in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, update it to `$STARTER`.
 
 3. Make sure this test passes:
 ```
