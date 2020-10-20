@@ -124,14 +124,14 @@ If the classification of files in a sample code base that you are templating con
 [2] Will the template help to generate this file, or is it purely related to the custom logic (e.g. business logic) of the code base?
    If it's purely custom logic, then it's not relevant to the template, and it should be placed into the `custom` directory.
 [3] Will the number of this type of file be known without a dynamic query to a server?
-    Is so, then it's static.  Otherwise, it's dynamic.
+    If so, then it's static.  Otherwise, it's dynamic.
 
 ## Build the Standard Directory
 The `standard` directory gets reproduced into a starter by `ns-flip`.  It consists of a hierarchy of subdirectories and handlebars files.
 
 The handlebars files should contain the name of the file to generate with an appended `.hbs` extension (for instance, `App.jsx.hbs` will generate an `App.jsx` file.
 
-1. copy the directories needed to reach all standard files.  
+1. Copy the directories needed to reach all standard files.  
 2. Copy each standard file into the directory needed, remembering to append `.hbs`.
 3. You can then [make them customizable](#making-files-customizable).
 
