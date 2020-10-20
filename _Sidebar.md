@@ -5,7 +5,7 @@
 * [Safe Custom Code](Safe-Custom-Code)
 * [Understanding Test Results](Understanding-Test-Results)
  
-# Building Base Code
+# Base Code
 * [Intro](Building-Code-Bases)
 
 # Template Creation
