@@ -1,7 +1,7 @@
 If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify it.  You really only need to run the one command `test`, and to understand how to make safe updates.
 
 # Getting Started
-1. Set up two directories locally: 
+1. Set up two directories locally.  You should get them from the person who maintains the code base: 
 * your code base (we'll call it `$CODE`)
 * the _starter_ from the one who built it (we'll call it `$STARTER`).  The starter was derived from a template, and you need it to test your custom code.
 
