@@ -11,7 +11,7 @@ If you have a code base generated from `ns-flip`, you don't need to know much ab
 ```
 $ npx ns-flip test -c $CODE
 ```
-If that fails, contact the person who created the code base and tell them.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
+If it fails, contact the code base maintainer.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
 
 4. Please read the [rules for custom code](Safe-Custom-Code).
 
