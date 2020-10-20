@@ -16,4 +16,4 @@ If it fails, contact the code base maintainer.  It probably means that either yo
 # Code Updates
 Please read the [rules for custom code](Safe-Custom-Code).
 
-Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly! See [Understanding Test Results](Understanding-Test-Results) for an explanation.
+Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly See [Understanding Test Results](Understanding-Test-Results) for an explanation.

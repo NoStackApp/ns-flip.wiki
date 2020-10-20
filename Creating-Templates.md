@@ -98,7 +98,7 @@ Those are the essential ingredients to a template:
 5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
 6. the `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
 7. The `README.md` file describes the template.
-8. The [config file](Config-File.md) `config.yml` file tells about the various configurations.
+8. The [config file](Config-File) `config.yml` file tells about the various configurations.
 
 ## Placeholder Creation
 `ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  It's like `create-react-app` for a React application.  
