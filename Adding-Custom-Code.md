@@ -1,4 +1,4 @@
-If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify it.  You really only need to run the one command `test`, and to understand how to make safe updates.
+If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify the code.  You really only need to run the one command `test`, and to understand how to make safe updates.
 
 # Getting Started
 1. Set up two directories locally.  You should get them from the person who maintains the code base: 
