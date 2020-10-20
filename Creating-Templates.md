@@ -1,6 +1,6 @@
 It may take a bit of effort to generate your first template, but once you get the hang of it you can do it fairly quickly.
 
-# What You'll have to know
+# What You'll Have to Know
   1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)  Check out [Handlebars in `ns-flip`](Handlebars-in-ns-flip) for what you can do.
   2. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
   3. how to create a [ns file](NS-File) and use an ns template so that you can create your sample ns file.
@@ -23,7 +23,7 @@ mkdir ~/ns/templates
 mkdir ~/ns/starters
 ```
 3. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
-4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](#create-basic-directories)
+4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](Basic-Folder-Structure.md)
 5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
  ```
 codeName: <SampleName>
@@ -44,6 +44,7 @@ template:
   ✔ Install Dev Packages...
   ✔ Add Meta-Data
 ```
+
 7. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
 ```
 diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
@@ -69,36 +70,6 @@ In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a f
 14. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
 15. [Create a README file](#create-a-readme-file).
 The rest of this page expands on some details from the above list.
-
-## Create Basic Directories
-Define a `$TEMPLATE` directory e.g.
-```/home/yisroel/projects/api.wiki/scripts/scriptData/branches.json
-TEMPLATE=~/templates/myTemplate
-```
-
-Create a new template directory and some basic elements.  [Make sure the parent directory for $TEMPLATE exists before calling this in bash.]
-```
-mkdir $TEMPLATE
-cd $TEMPLATE
-mkdir standard
-mkdir partials
-mkdir helpers
-mkdir static
-touch config.yml
-touch generic.hbs
-touch sample.ns.yml
-touch README.md
-```
-
-Those are the essential ingredients to a template:
-1. `standard` contains a directory that forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
-2. See [partials](Handlebars-in-ns-flip#partials) for an understanding of the `partials` directory. 
-3. See [helpers](Handlebars-in-ns-flip#helpers) for an understanding of the `helpers` directory.
-4. The `static` directory contains any handlebars files used for generating `static` files.
-5. A `generic.hbs` handlebars file is the basis for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
-6. The `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
-7. The `README.md` file describes the template.
-8. The [config file](Config-File) `config.yml` file tells about the various configurations.
 
 ## Placeholder Creation
 `ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  It's like `create-react-app` for a React application.  
