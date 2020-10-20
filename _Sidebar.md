@@ -1,5 +1,12 @@
-Custom Updates
+[Home](Home)
 
-Building Base Code
+# Custom Updates
+* [Getting Started](Adding-Custom-Code)
+* [Safe Custom Code](Safe-Custom-Code)
+* [Understanding Test Results](Understanding-Test-Results)
+ 
+# Building Base Code
+* [Intro](Building-Code-Bases)
 
-Template Creation
+# Template Creation
+* [Steps](Creating-Templates)
