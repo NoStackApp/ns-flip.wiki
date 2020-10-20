@@ -48,7 +48,7 @@ ns generate -c $CODE
 ```
 The code is now ready for adding custom code.
 
-You should be able to hand off the custom code development to someone else, as long as they read about [Adding Custom Code](Adding-Custom-Code.md).
+You should be able to hand off the custom code development to someone else, as long as they read about [Adding Custom Code](Adding-Custom-Code).
 
 # Updating the Starter
 Note that you should create a new starter any time you update your template.  

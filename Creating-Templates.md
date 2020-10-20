@@ -59,10 +59,10 @@ Only in /home/yisroel/ns/samples/latest/src: pushChanges.ts
 
 8. from the list of new or changed files, [classify each file](#classifying-files) as standard, custom static or custom dynamic, or not related to the template.
 
-In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the the template.
+In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
 
 9. Follow the instructions in [Build the Standard Directory](#build-the-standard-directory) with all of standard files.
-10. Follow the instructions in [Create Statuc Data Types](#create-static-data-types) with the static files.
+10. Follow the instructions in [Create Static Data Types](#create-static-data-types) with the static files.
 11. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
 12. [Make the dynamic files customizable](#making-files-customizable).
 13. Create a sample [ns file](NS-File).
@@ -91,12 +91,12 @@ touch README.md
 ```
 
 Those are the essential ingredients to a template:
-1. `standard` contains a directory which forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
+1. `standard` contains a directory that forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
 2. See [partials](Handlebars-in-ns-flip#partials) for an understanding of the `partials` directory. 
 3. See [helpers](Handlebars-in-ns-flip#helpers) for an understanding of the `helpers` directory.
 4. The `static` directory contains any handlebars files used for generating `static` files.
-5. A `generic.hbs` handlebars file is the basic for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
-6. the `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
+5. A `generic.hbs` handlebars file is the basis for any dynamic files generated.  (NOTE: a `dynamic` folder is planned, thereby allowing to have multiple dynamic file templates.  At present, you can [use partials and conditionals](Handlebars-in-ns-flip#conditional_branching) to generate what you need.)
+6. The `sample.ns.yml` should contain an [ns file](NS-File) that will be the initial one received by users of your template.  It should ideally show what your template can do.
 7. The `README.md` file describes the template.
 8. The [config file](Config-File) `config.yml` file tells about the various configurations.
 
@@ -108,7 +108,7 @@ A big goal of `ns-flip` is to let you have the latest of everything in your stac
 You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml).
 
 There are three keys under `placeholderAppCreation`:
-1. **`preCommands`** These get executed automatically in the order that you place them. A `title` will show up when your template user watches the progress from the command prompt.  `file` is the name of the command or bash script that you want to execute.  (Note: `npx` is used in the sample because it's better to get the latest version of a tool just in that session.)  `arguments` is of course the list of arguments passed in to the command.
+1. **`preCommands`** These get executed automatically in the order that you place them. A `title` will show up when your template user watches the progress from the command prompt.  `file` is the name of the command or bash script that you want to execute.  (Note: `npx` is used in the sample because it's better to get the latest version of a tool just in that session.)  `arguments` is of course the list of arguments passed into the command.
 2. **`mainInstallation`** This is an array of packages that get installed by `npm`.
 3. **`devInstallation`** An array of packages that get installed by `npm` for dev.
 
@@ -120,7 +120,7 @@ There are three keys under `placeholderAppCreation`:
 
 If the classification of files in a sample code base that you are templating confuses you, ask these 3 questions.
 [1] Is exactly one of this file going to be in every generated code base?
-    If so, then its standard.
+    If so, then it is standard.
 [2] Will the template help to generate this file, or is it purely related to the custom logic (e.g. business logic) of the code base?
    If it's purely custom logic, then it's not relevant to the template, and it should be placed into the `custom` directory.
 [3] Will the number of this type of file be known without a dynamic query to a server?
@@ -200,7 +200,7 @@ Similarly, look at your sample dynamic files. You need to abstract out the gener
 As stated above, the `generic.hbs` is currently used for all generated dynamic files.  That will change soon, but for now you can in fact used conditional branches to handle an endless variety of dynamic files from a single handlebars file.
 
 ## Creating Sections
-Devide up your code as much as possible into sections.  Inevitably, your users will sometimes need to replace sections.  The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
+Divide up your code as much as possible into sections.  Inevitably`, your users will sometimes need to replace sections.  The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
 
 ## Creating Custom Sections
 Anywhere that styling is used, or anywhere else where you think that custom code is likely to be added, you should insert custom code sections.  It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.

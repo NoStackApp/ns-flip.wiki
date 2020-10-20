@@ -7,7 +7,7 @@ ns stands for [No Stack](https://www.nostack.net/), a company devoted to the phi
 The following items can appear there:
 
 1. **appName**: change it to any string you'd like.  Of course, what you are creating may not really be an "app", but that's the most common case.
-2. **userClass**: if your code is going to be for an application, you must specify a user class.  That's especially important when you are creating multiple applications for different user clases that will all share the same server.
+2. **userClass**: if your code is going to be for an application, you must specify a user class.  That's especially important when you are creating multiple applications for different user classes that will all share the same server.
 3. **template**: various information about the template you used.  That should have been set automatically by `ns-flip` when you called `ns newcode`.
 4. **starter**: the directory of the starter that you used.   That is also set automatically, but if you decide to use a new starter (to update your code base after changing or updating your template) then you should manually change the value of starter and then call `ns generate`.
 5. **backend**: this key is reserved for various information relevant for code that connects to specific types of servers. Specific examples are described by your template and should be shown in an example.

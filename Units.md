@@ -28,7 +28,7 @@ The hierarchy is represented as an object with indentation to show levels, and w
 Each data type string contains a prefix followed by a pound sign and then the name of the type.  The prefix is the [data function type](#data-function-types).
 
 ## Data Types
-The value for each type is it's children, or `null` if it has no children.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
+The value for each type is its children, or `null` if it has no children.  So for instance, in this case a `seller` has `products`, which have `specs` that have `details`.  In addition, `products` have `locations` where they are sold. 
 
 ## Data Function Types
 The data function types tell what is to be done with the data type in the given unit.  `create` typically means that the user has the right to create one. For instance, a `product` can be created for a `seller` in this case. Another common data function type is `constrain`.  That means that the type is used to constrain the query, rather than showing up in the returned data.  In this case, the `seller` is constraining the data returned, so that data will only show for a given selected seller.
