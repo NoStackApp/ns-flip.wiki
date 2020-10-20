@@ -13,6 +13,7 @@ $ npx ns-flip test -c $CODE
 ```
 If it fails, contact the code base maintainer.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
 
-4. Please read the [rules for custom code](Safe-Custom-Code).
+# Code Updates
+Please read the [rules for custom code](Safe-Custom-Code).
 
 Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly! See [Understanding Test Results](Understanding-Test-Results) for an explanation.
