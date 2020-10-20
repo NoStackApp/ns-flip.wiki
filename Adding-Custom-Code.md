@@ -1,9 +1,9 @@
-If you have a code base generated from `ns-flip`, you don't need to know much about the tool to use it.  You really only need to run the one command `test`.
+If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify it.  You really only need to run the one command `test`, and to understand how to make safe updates.
 
 # Getting Started
 1. Set up two directories locally: 
-* `$CODE` your code base
-* `$STARTER` the _starter_ from the one who built it.  The starter was derived from a template, and you need it to test your custom code.
+* your code base (we'll call it `$CODE`)
+* the _starter_ from the one who built it (we'll call it `$STARTER`).  The starter was derived from a template, and you need it to test your custom code.
 
 2. Modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, simple update it to `$STARTER`.
 
