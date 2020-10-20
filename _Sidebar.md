@@ -7,6 +7,10 @@
  
 # Base Code
 * [Intro](Building-Code-Bases)
+* [NS Files](NS-Files)
 
 # Template Creation
 * [Steps](Creating-Templates)
+* [Handlebars in `ns-flip`](Handlebars-in-ns-flip)
+* [Config File](Config-File)
+* [Static Files](Static-Files)
