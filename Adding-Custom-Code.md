@@ -1,27 +1,24 @@
 If you have a code base generated from `ns-flip`, you don't need to know much about the tool to use it.  You really only need to run the command `ns test`.
 
 # Getting Started
-1. Install ns-flip globally:
-```
-$ npm install -g ns-flip
-```
+1. Set up two directories locally: 
+* `$CODE`, your code base
+* `$STARTER`, the _starter_ from the one who built it.  The starter was derived from a template, and you need it to test your custom code.
 
-2. If you didn't build the code base yourself, you also need to get what's called the "starter" from the one who built it.   You'll need that for running `ns-test` discussed below. We'll refer to the code base directory as `$CODE`, and the starter directory as `$STARTER`.
+2. Modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, simple update it to `$STARTER`.
 
-3. Make sure that the path of the starter is set correctly in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory as line in that file (`starter: <starter dir>`).  If the path is wrong, simple update it to `$STARTER`.
-
-4. Make sure that this test passes:
+3. Make sure that this test passes:
 ```
-$ ns test -c $CODE
+$ npx ns-flip test -c $CODE
 ```
 If that fails, contact the person who created the code base and tell them.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
 
 5. Please read the [rules for custom code](Safe-Custom-Code).
 
-Then start coding, remembering to run `ns test -c $CODE` regularly!
+Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly!
 
 # Safe Custom Code
-You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.  When `ns generate` is called, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly will be lost!
+You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.  When `ns generate` is called, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly will be gone!
 
 Actually, there's a temporary backup directory created when you generate.  Say that your code is in the directory `$CODE`.  After running `ns generate -c $CODE`, a backup will be created at `$CODE.backup`.  So if you accidentally generated without properly testing and correcting your changes, you can retrieve everything from there.  But fair warning: every call to `ns generate -c $CODE` wipes out the last backup and creates a new one in its place.
 
@@ -30,9 +27,15 @@ Actually, there's a temporary backup directory created when you generate.  Say t
 Fortunately, there's a quick sanity check built into the system: you can test your code to see whether your modifications are safe by running:
 
 ```
+$ npx ns-flip test -c $CODE
+```
+
+Or, you can install `ns-flip` globally: `npm i -g ns-flip`.  Then you can run:
+```
 $ ns test -c $CODE
 ```
-It is advised to run `ns test` regularly.
+
+It is advised to run `test` regularly.
 
 ## Understanding Test Results
 If you did not pass the test because of "discrepancies", that means that you have custom code in the wrong locations.  Essentially, the `test` command regenerates your code into the directory `$CODE.test`, then compares the contents to your current `$CODE`.  There's a `diffs` file in `$CODE.test/diffs` showing any discrepancies.  If you understand what's happening, the solutions to reported discrepancies are usually straightforward.  But it may seem confusing at first. 
