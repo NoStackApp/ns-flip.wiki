@@ -13,6 +13,7 @@
 # Template Creation
 * [Steps](Creating-Templates)
 * [Handlebars in `ns-flip`](Handlebars-in-ns-flip)
-* [Basic Folder Structure](Basic-Folder-Structure)
-* [Config File](Config-File)
-* [Static Files](Static-Files)
+* Detailed Info
+    * [Basic Folder Structure](Basic-Folder-Structure)
+    * [Config File](Config-File)
+    * [Static Files](Static-Files)

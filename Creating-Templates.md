@@ -23,7 +23,7 @@ mkdir ~/ns/templates
 mkdir ~/ns/starters
 ```
 3. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
-4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](Basic-Folder-Structure.md)
+4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](Basic-Folder-Structure)
 5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
  ```
 codeName: <SampleName>
@@ -34,7 +34,7 @@ template:
   version: 1.0
 
 ```
- Follow the instructions in [Placeholder Creation](#placeholder-creation) to come up with a list of programs that you executed and packages you installed to create $SAMPLE.  (If you are using a $SAMPLE that you didn't create, you'll just have to add the packages.) 
+ Follow the instructions in [Placeholder Creation](Placeholder-App-Creation). 
 6. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/latest`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.  You should get this:
 ```
 ? ns newstarter -t $TEMPLATE -s $STARTER
@@ -70,18 +70,6 @@ In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a f
 14. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
 15. [Create a README file](#create-a-readme-file).
 The rest of this page expands on some details from the above list.
-
-## Placeholder Creation
-`ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  It's like `create-react-app` for a React application.  
-
-A big goal of `ns-flip` is to let you have the latest of everything in your stack, so we encourage this approach rather than providing a hardcoded `package.json` file. On the debit side, you need to be sure to update any code if conflicts arise with the latest versions of packages used.
-
-You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml).
-
-There are three keys under `placeholderAppCreation`:
-1. **`preCommands`** These get executed automatically in the order that you place them. A `title` will show up when your template user watches the progress from the command prompt.  `file` is the name of the command or bash script that you want to execute.  (Note: `npx` is used in the sample because it's better to get the latest version of a tool just in that session.)  `arguments` is of course the list of arguments passed into the command.
-2. **`mainInstallation`** This is an array of packages that get installed by `npm`.
-3. **`devInstallation`** An array of packages that get installed by `npm` for dev.
 
 ## Classifying Files
 `ns-flip` supports any combination of three types of files:
