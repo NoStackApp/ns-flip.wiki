@@ -1,16 +1,16 @@
 It may take a bit of effort to generate your first template, but once you get the hang of it you can do it fairly quickly.
 
 # What You'll Have to Know
-  1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)  Check out [Handlebars in `ns-flip`](Handlebars-in-ns-flip) for what you can do.
-  2. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
-  3. how to create a [ns file](NS-File) and use an ns template so that you can create your sample ns file.
+  1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)  Check out [Handlebars in `ns-flip`](Handlebars-in-ns-flip) for how to use it in a template.
 
-Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemplate).
+  2. the ns [rules for safe custom code](Safe-Custom-Code) so that you will understand how to mark up your template files.
+
+  3. how to create a [ns file](NS-File) and use an ns template so that you can create your sample ns file.
 
 # Steps to Create a Template
 Here's a recommended approach to create your first template. We plan to provide a command soon for `ns-flip` to prompt you through the process. 
-\
-[Note: this documentation is actively under construction. By next week, we should have the details flushed out fully.]
+
+Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemplate).
 
 1. Install the cli:
     ```
@@ -24,7 +24,7 @@ Here's a recommended approach to create your first template. We plan to provide 
     ```
 3. find a sample code base to serve as a model for your template.  We will call its directory `$SAMPLE` e.g. `SAMPLE=~/projects/latest`.
 
-4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](Basic-Folder-Structure)
+4. Define $TEMPLATE e.g. `TEMPLATE=~/ns/templates/ns-template-oclifMulti` and then [create the basic directories](Basic-Folder-Structure).  We are recommending that you call the file `ns-template-<description>`, so that if you decide to release it on `npm` it will be easy to find.
 
 5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
      ```
@@ -51,117 +51,34 @@ Here's a recommended approach to create your first template. We plan to provide 
     ```
     diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
     ```
-    You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  But note any new files in `$SAMPLE` and files that are changed.
+    You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
+    
+    The only important thing is to note any new files in `$SAMPLE` and files that are changed.
 
     Here's a very short example:
     ```
-    Only in /home/yisroel/ns/starters/latest/: meta
-    Only in /home/yisroel/ns/samples/latest/src/commands: push.ts
-    Only in /home/yisroel/ns/samples/latest/src: pushChanges.ts
+    Only in /home/fred/ns/starters/latest/: meta
+    Only in /home/fred/ns/samples/latest/src/commands: push.ts
+    Only in /home/fred/ns/samples/latest/src: pushChanges.ts
     ```
 
-9. from the list of new or changed files, [classify each file](#classifying-files) as standard, custom static or custom dynamic, or not related to the template.
+9. from the list of new or changed files, [classify each file](Classifying-Files) as standard, custom static or custom dynamic, or not related to the template.
 
     In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
 
-10. Follow the instructions in [Build the Standard Directory](#build-the-standard-directory) with all of standard files.
+10. Follow the instructions in [Build the Standard Directory](Standard-Directory) with all of standard files.
 
-11. Follow the instructions in [Create Static Data Types](Static-Data-Types.md) with the static files.
+11. Follow the instructions in [Create Static Data Types](Static-Data-Types) with the static files and then [Dynamic File Partials](Dynamic-Files).
 
-12. Subdivide the dynamic files into standard sections and [develop partials](Handlebars-in-ns-flip) for each section.
+13. [Make the files customizable](Making-Files-Customizable).  That includes every `.hbs` file that you have created.
 
-13. [Make the dynamic files customizable](#making-files-customizable).
+14. Create a sample [ns file](NS-File) that would generate `$SAMPLE` from scratch.
 
-14. Create a sample [ns file](NS-File).
+15. Run `ns newstarter` and then `ns generate` to repreoduce `$SAMPLE`. Compare results against `$SAMPLE`. Ideally, you should have a version of `$SAMPLE` that works just as well.  
 
-15. Run `ns newstarter` and then `ns generate` and compare results against $SAMPLE. 
-
-16. [Create a README file](#create-a-readme-file).
+16. [Create a README file](README-File).
 The rest of this page expands on some details from the above list.
 
-## Classifying Files
-`ns-flip` supports any combination of three types of files:
-* **standard**: the same file will appear (but maybe with custom sections) in every generated code base.
-* **custom static**: the number of files will vary from code base to code base, but are static.
-* **custom dynamic**: the number of files will vary even within a single code base, being determined dynamically.
+That's it!  Please contact us at `info@nostack.net` if you have suggestions or want us to see what you've created--could be we'll promote some examples soon. ☺ 
 
-If the classification of files in a sample code base that you are templating confuses you, ask these 3 questions.
-[1] Is exactly one of this file going to be in every generated code base?
-    If so, then it is standard.
-[2] Will the template help to generate this file, or is it purely related to the custom logic (e.g. business logic) of the code base?
-   If it's purely custom logic, then it's not relevant to the template, and it should be placed into the `custom` directory.
-[3] Will the number of this type of file be known without a dynamic query to a server?
-    If so, then it's static.  Otherwise, it's dynamic.
-
-## Build the Standard Directory
-The `standard` directory gets reproduced into a starter by `ns-flip`.  It consists of a hierarchy of subdirectories and handlebars files.
-
-The handlebars files should contain the name of the file to generate with an appended `.hbs` extension (for instance, `App.jsx.hbs` will generate an `App.jsx` file.
-
-1. Copy the directories needed to reach all standard files.  
-2. Copy each standard file into the directory needed, remembering to append `.hbs`.
-3. You can then [make them customizable](#making-files-customizable).
-
-## Making Files Customizable
-### File identification 
- At the beginning, you need to insert this line:
- ```
-// ns__file {{fileInfo}}
-```
-But you could create a partial for it, and call it, e.g.
-```
-{{> START_OF_FILE this}}
-```
-
-Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it into the `partials` dir.  (See the sample template for an example.)
-
-### Marking up the text
- In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).  As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  But of course common sense is the best guide.  Some parts of the code would be dangerous to expose to replacement.
- 
- ### Default Code
- `ns-flip` does not have a separate delimiter for a default section, because you can achieve the same effect by placing a custom delimiter around the default text.
- 
- For instance, if you want the following to be a default styling:
- ```
-  margin: 2em;
-  padding: 1.5em;
-  border: none;
-  border-radius: 5px;
-  background-color: #f5f5f5;
-```
-You can simply turn it into a custom region:
-```
-  // ns__custom_start unit: Foo, comp: NyForm, loc: styling
-  // change styling here
-  margin: 2em;
-  padding: 1.5em;
-  border: none;
-  border-radius: 5px;
-  background-color: #f5f5f5;
-  // ns__custom_end unit: Foo, comp: MyForm, loc: styling
-```
-
-## Create Dynamic Data Template Files
-Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
-
-
-
-## Create Dynamic Data Template Files
-Similarly, look at your sample dynamic files. You need to abstract out the general structure of your dynamic components needed and to develop partials for general sections.  See the [Sample Template](https://github.com/YizYah/basicNsFrontTemplate) for a model.
-
-As stated above, the `generic.hbs` is currently used for all generated dynamic files.  That will change soon, but for now you can in fact use conditional branches to handle an endless variety of dynamic files from a single handlebars file.
-
-## Creating Sections
-Divide up your code as much as possible into sections.  Inevitably`, your users will sometimes need to replace sections.  The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
-
-## Creating Custom Sections
-Anywhere that styling is used, or anywhere else where you think that custom code is likely to be added, you should insert custom code sections.  It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.
-
-# Create a README File
-As of today, your README is the way that template users will know what to put into their ns file.  (An automatically generated file in the `meta` directory is also planned.)  So you need to be sure to tell them minimally:
-* Data Type Categories
-* Required Inputs
-* Anything else they should know to get the template to work.
-
-Here is a [sample README](https://github.com/YizYah/basicNsFrontTemplate/blob/master/README).
-
+And please feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new).
