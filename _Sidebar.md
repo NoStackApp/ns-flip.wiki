@@ -17,5 +17,12 @@
 * Detailed Info
     * [Basic Folder Structure](Basic-Folder-Structure)
     * [Placeholder Apps](Placeholder-App-Creation)
-    * [Static Types](Static-Data-Types.md)
-    * [Config File](Config-File)
+    * [Making Files Customizable](Making-Files-Customizable)
+    * Standard Files
+        * [Config File](Config-File)
+        * [README File](README-File)
+    * File Types
+        * [Classifying Files](Classifying-Files)
+        * [Standard Directory](Standard-Directory)
+        * [Static Files](Static-Data-Types.md)
+        * [Dynamic Files](Dynamic-Files)
