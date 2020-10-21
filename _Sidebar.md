@@ -9,6 +9,7 @@
 * [Intro](Building-Code-Bases)
 * [NS Files](NS-Files)
 * [Units](Units)
+* [Static Files](Static-Files)
 
 # Template Creation
 * [Steps](Creating-Templates)
@@ -16,5 +17,5 @@
 * Detailed Info
     * [Basic Folder Structure](Basic-Folder-Structure)
     * [Placeholder Apps](Placeholder-App-Creation)
+    * [Static Types](Static-Data-Types.md)
     * [Config File](Config-File)
-    * [Static Files](Static-Files)

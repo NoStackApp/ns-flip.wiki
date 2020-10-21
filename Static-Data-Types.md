@@ -1,0 +1,18 @@
+If your sample you are templating has a type of file that you want to allow your users to specify statically, do the following:
+
+1. Copy a sample instance of the type of file needed from $SAMPLE to the `static` file.  Rename it with a name for the abstracted type and give it a `.hbs` suffix.  For instance, if `$SAMPLE/src/commands/push.ts`) could be called a `command`, then you could create a `$TEMPLATE/static/command.hbs` file from it.
+
+    You then can modify it by adding any partials or helpers that you'd like.
+    
+2. Add the name under `static` to the config file:
+    ```
+    static:
+      command:
+        suffix: '.ts'
+    ```  
+3. Make sure you've got a `static` directory in `dirs` e.g.:
+    ```
+    dirs:
+      static: src/static
+    ``` 
+4. You can modify the handlebars file to make it customizable, and also to use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.

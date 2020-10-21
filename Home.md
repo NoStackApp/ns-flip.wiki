@@ -11,5 +11,5 @@ There are a few use cases for this.  Perhaps you want to...
 # Documentation
 There are three roles for using the tool, and each receives separate documentation:
 1. [Adding Custom Code](Adding-Custom-Code)
-2. [Building Base](Building-Code-Bases)
+2. [Building a Code Base](Building-Code-Bases)
 3. [Creating Templates](Creating-Templates)
