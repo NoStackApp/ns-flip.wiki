@@ -11,7 +11,7 @@ There are three keys under `placeholderAppCreation`:
     * `file` is the name of the command or bash script that you want to execute.  (Note: `npx` is used in the sample because it's better to get the latest version of a tool just in that session.)  
     * `arguments` is of course the list of arguments passed into the command.
     
-    Note that you could create a bash script, stored in your template directory, to execute.  So you have the ability to add whatever sequence you like.
+    Note that you could create a bash script, stored in your template directory, to execute.  So you have the ability to run whatever sequence you like.
     
 2. **`mainInstallation`** This is an array of packages that get installed by `npm`. See the [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml). 
 3. **`devInstallation`** An array of packages that get installed by `npm` for dev.

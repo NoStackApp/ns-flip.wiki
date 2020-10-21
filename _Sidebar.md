@@ -15,5 +15,6 @@
 * [Handlebars in `ns-flip`](Handlebars-in-ns-flip)
 * Detailed Info
     * [Basic Folder Structure](Basic-Folder-Structure)
+    * [Placeholder Apps](Placeholder-App-Creation)
     * [Config File](Config-File)
     * [Static Files](Static-Files)

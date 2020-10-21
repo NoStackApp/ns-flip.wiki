@@ -34,7 +34,7 @@ template:
   version: 1.0
 
 ```
- Follow the instructions in [Placeholder Creation](Placeholder-App-Creation). 
+ Follow the instructions in [Placeholder App Creation](Placeholder-App-Creation). 
 6. define a directory (not yet created) `$STARTER` e.g. `STARTER=~/ns/starters/latest`, and then run `ns newstarter -t $TEMPLATE -s $STARTER` and confirm that you are generating into $CODE into $STARTER.  You should get this:
 ```
 ? ns newstarter -t $TEMPLATE -s $STARTER
