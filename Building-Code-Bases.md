@@ -61,3 +61,5 @@ You can create a new directory for each starter if you want to maintain versions
 
 # After Adding Custom Code
 `ns generate` continues to work as before with custom code, but make sure to run `ns test -c $CODE` first to ensure that the custom code conforms to the [safe custom code guidelines](Safe-Custom-Code).
+
+If you have any problems, please feel free to [ask for help on our community](https://spectrum.chat/ns-flip/support?tab=posts).

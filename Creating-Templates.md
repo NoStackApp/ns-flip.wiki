@@ -1,4 +1,4 @@
-It may take a bit of effort to generate your first template, but once you get the hang of it you can do it fairly quickly.
+It may take a bit of effort to generate your first template, but once you get the hang of it you can do it fairly quickly. If you have trouble, try [reaching out for help](https://spectrum.chat/ns-flip/support?tab=posts) in our new community.
 
 # What You'll Have to Know
   1. the basics of the templating language [Handlebars](https://handlebarsjs.com/guide/).  (It's a very simple language to learn.)  Check out [Handlebars in `ns-flip`](Handlebars-in-ns-flip) for how to use it in a template.
@@ -81,4 +81,4 @@ The rest of this page expands on some details from the above list.
 
 That's it!  Please contact us at `info@nostack.net` if you have suggestions or want us to see what you've created--could be we'll promote some examples soon. ☺ 
 
-And please feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new).
+And please feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new) or [ask for help on our community](https://spectrum.chat/ns-flip/support?tab=posts).

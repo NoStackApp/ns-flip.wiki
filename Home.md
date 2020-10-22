@@ -13,3 +13,8 @@ There are three roles for using the tool, and each receives separate documentati
 1. [Adding Custom Code](Adding-Custom-Code)
 2. [Building a Code Base](Building-Code-Bases)
 3. [Creating Templates](Creating-Templates)
+
+# Connect
+* [Get Help](https://spectrum.chat/ns-flip/support?tab=posts)
+* [Planned Changes](Plans)
+* [Community](https://spectrum.chat/ns-flip)

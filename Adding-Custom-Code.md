@@ -17,3 +17,5 @@ If it fails, contact the code base maintainer.  It probably means that either yo
 Please read the [rules for custom code](Safe-Custom-Code).
 
 Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly See [Understanding Test Results](Understanding-Test-Results) for an explanation.
+
+If you have any problems, please feel free to [ask for help on our community](https://spectrum.chat/ns-flip/support?tab=posts).
