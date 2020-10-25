@@ -1,8 +1,4 @@
-In short, to build a code base:
- 1. create a starter from a template and a code base from the starter; 
- 2. update the ns file (`meta/ns.yml`) as necessary; 
- 3. generate.
-
+To build a code base from a template:
 ![steps](images/base-code-steps.png)
 
 # Create Starter and Code Base
@@ -35,13 +31,14 @@ In short, to build a code base:
     ```
 
 # Update Ns File 
-1. Open your default ns file (`$CODE/meta/ns.yml).  Also read the instructions provided by your template.  Minimally, your template README should tell you any unique data that needs to be contained in your ns file.
+The [ns-file](NS-Files) tells what you need to customize your base code.
+1. Open your default ns file (`$CODE/meta/ns.yml`).  Also read the instructions provided by your template.  Minimally, your template README should tell you any unique data that needs to be contained in your ns file.
 
 2. You could optionally try just generating the code immediately to see what is produced from the default ns file:
     ```
     ns generate -c $CODE
     ```
-    Hopefully, your template designer gave you a decent sample to showcase key functionality.
+    Hopefully, your template designer gives you a decent sample to showcase key functionality.
     
 3. Edit the ns file to suit your needs for the code base.  The ns file is a yaml file.  If you have not worked with yaml files, take a minute to [learn YAML](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html). See [NS Files](NS-Files) for a guide to the contents.
  
