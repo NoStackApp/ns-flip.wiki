@@ -42,7 +42,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     
     ```
    
-# Specify a Set up Code Sequence
+# Specify a Setup Code Sequence
 1. You can create your own _placeholder_ code, analogous to `create-react-app` for React.  Follow the instructions in [Placeholder App Creation](Placeholder-App-Creation). 
 
 2. confirm that your setup code is generating a code base.
