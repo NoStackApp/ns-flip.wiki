@@ -1,4 +1,4 @@
-If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify the code.  You really only need to run the one command `test`, and to understand how to make safe updates.
+You don't need to know much about `ns-flip` to modify code generated with it.  You only need to understand how to make safe updates and how to test for that using the command `test`.
 
 To modify a code base:
 
