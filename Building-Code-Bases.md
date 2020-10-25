@@ -2,11 +2,11 @@ To build a code base from a template:
 ![steps](images/base-code-steps.png)
 
 # Create Starter and Code Base
-1. You can either keep using `npx ns-flip` or you can install the cli:
+1. You can either keep using `npx ns-flip` or you can install the cli and just use `ns` for every call:
     ```
     npm i -g ns-flip
     ```
-    It will be a bit faster if it's installed globally.  On the other hand, you won't automatically have the latest version of `ns-flip`.
+    Installing it globally will make it faster.  On the other hand, you won't automatically have the latest version of `ns-flip` when you use it.  The example below assumes that it has been installed.
 
 2. Install your template.  For instance, this [sample template](https://github.com/YizYah/basicNsFrontTemplate) is used in the examples below.:
     ```
@@ -25,7 +25,7 @@ To build a code base from a template:
    STARTER=$STARTERS/basicStarter
    ns newstarter -t <$TEMPLATE> -s <$STARTER>
    ```
-
+   
     >   **_Warning_**: for some templates, creating the starter can take a while. A template may run a number of steps including installations.
     
     Note that you can generate as many code bases as you like from the same starter.
