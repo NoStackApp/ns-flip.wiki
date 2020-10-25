@@ -1,21 +1,40 @@
 If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify the code.  You really only need to run the one command `test`, and to understand how to make safe updates.
 
-# Getting Started
-1. Set up two directories locally.  You should get them from the person who maintains the code base: 
-    * your code base (we'll call it `$CODE`)
-    * the _starter_ from the one who built it (we'll call it `$STARTER`).  The starter was derived from a template, and you will need it to test your custom code.
+To modify a code base:
+![](images/custom-code-steps.png)
 
-2. Modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory specified in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, update it to `$STARTER`.
+# Set Up
+1. Get your code base and _starter_ from the maintainer if it isn't you. e.g.
+    ```
+    PROJECT_NAME=multitask
+    mkdir ~/ns
+    STARTERS=~/ns/starters
+    mkdir STARTERS
+    STARTER=$STARTERS/basicStarter   
+    mkdir $STARTER
+    # copy contents of the starter into $STARTER
+
+    mkdir ~/projects
+    CODE=~/projects/$PROJECT_NAME
+    mkdir $BASE   
+    ``` 
+
+    _Note_: the starter was derived from a template, and you will need it to test your custom code. 
+
+2. If necessary, modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory specified in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, update it to `$STARTER`.
+
+    **_Note_**: We recommend using the convention of creating a `~/ns` directory with the subdirectories `starters` and `templates` to simplify things.  Doing so would remove the need for this step.
 
 3. Make sure this test passes:
-```
-$ npx ns-flip test -c $CODE
-```
-If it fails, contact the code base maintainer.  It probably means that either you have the wrong starter or they didn't give you an up-to-date generation of the code base.
+    ```
+    $ npx ns-flip test -c $CODE
+    ```
+    If it fails, contact the code base maintainer.  It probably means that either: (1) you have the wrong starter, or (2) they didn't give you an up-to-date generation of the code base.
 
-# Code Updates
+# Modify Code
 Please read the [rules for custom code](Safe-Custom-Code).
 
-Then start coding, remembering to run `npx ns-flip test -c $CODE` regularly See [Understanding Test Results](Understanding-Test-Results) for an explanation.
+Then start coding, running `npx ns-flip test -c $CODE` regularly.  If the test fails, see [Understanding Test Results](Understanding-Test-Results) for an explanation.
 
+# Support
 If you have any problems, please feel free to [ask for help on our community](https://spectrum.chat/ns-flip/support?tab=posts).

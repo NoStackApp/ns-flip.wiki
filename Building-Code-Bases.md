@@ -32,7 +32,9 @@ To build a code base from a template:
 
 4. Create a first code base:
     ```
-    CODE=~/temp/multitask4
+   PROJECT_NAME=multitask
+   
+    CODE=~/temp/$PROJECT_NAME
     ns newcode -c $CODE -s $STARTER
     ```
 
