@@ -32,7 +32,7 @@ To modify a code base:
     ```
     If it fails, contact the code base maintainer.  It probably means that either: (1) you have the wrong starter, or (2) they didn't give you an up-to-date generation of the code base.
 
-# Modify Code
+# Modify Code and Test
 Please read the [rules for custom code](Safe-Custom-Code).
 
 Then start coding, running `npx ns-flip test -c $CODE` regularly.  If the test fails, see [Understanding Test Results](Understanding-Test-Results) for an explanation.
