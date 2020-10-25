@@ -1,7 +1,7 @@
 If you have a code base generated from `ns-flip`, you don't need to know much about the tool to modify the code.  You really only need to run the one command `test`, and to understand how to make safe updates.
 
 To modify a code base:
-![](images/custom-code-steps.png)
+![steps](images/custom-code-steps.png)
 
 # Set Up
 1. Get your code base and _starter_ from the maintainer if it isn't you. e.g.
