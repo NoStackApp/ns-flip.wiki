@@ -97,6 +97,7 @@ Now it's time to put in specific files.
 6. [Create a README file](README-File).
 The rest of this page expands on some details from the above list.
 
+# Support
 That's it!  Please contact us at `info@nostack.net` if you have suggestions or want us to see what you've created--could be we'll promote some examples soon. ☺ 
 
 And please feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new) or [ask for help on our community](https://spectrum.chat/ns-flip/support?tab=posts).
