@@ -1,32 +1,39 @@
-You don't need to know much about `ns-flip` to modify code generated with it.  You only need to understand how to make safe updates and how to test for that using the command `test`.
+You don't have to know much about `ns-flip` to modify code generated with it.  You only need to understand how to make safe updates and test for them.
 
 To modify a code base:
 
 ![steps](images/custom-code-steps.png)
 
 # Set Up
-1. Get your code base and _starter_ from the maintainer if it isn't you. e.g.
+1. If someone else is maintaining your code base and _starter_, you must copy those over to your local.  For instance:
     ```
     PROJECT_NAME=multitask
+    STARTER_NAME=basicStarter
+    MAINTAINER_REPOS=git@github.com:Maintainer
+   
+    CODE_REPO=$MAINTAINER_REPOS/$PROJECT_NAME
+    STARTER_REPO=$MAINTAINER_REPOS/$PROJECT_NAME
+
     mkdir ~/ns
     STARTERS=~/ns/starters
     mkdir STARTERS
+    
     STARTER=$STARTERS/basicStarter   
-    mkdir $STARTER
-    # copy contents of the starter into $STARTER
+    cd $STARTERS
+    git clone $STARTER_REPO
 
     mkdir ~/projects
     CODE=~/projects/$PROJECT_NAME
-    mkdir $BASE   
+    git clone $CODE_REPO
     ``` 
 
     _Note_: the starter was derived from a template, and you will need it to test your custom code. 
 
-2. If necessary, modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory specified in that file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, update it to `$STARTER`.
+2. If necessary, modify the path of the starter in your "ns file" (`$CODE/meta/ns.yml)`.  You should see the directory specified as a separate line in the ns file (`starter: <starter dir>`).  If the path `<starter dir>` is wrong, update it to `$STARTER`.
 
-    **_Note_**: We recommend using the convention of creating a `~/ns` directory with the subdirectories `starters` and `templates` to simplify things.  Doing so would remove the need for this step.
+    **_Note_**: We recommend using the convention of creating a `~/ns` directory with the subdirectories `starters` and `templates` to simplify things.  Doing so removes the need for this step.
 
-3. Make sure this test passes:
+3. run an initial test:
     ```
     $ npx ns-flip test -c $CODE
     ```
