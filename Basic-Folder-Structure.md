@@ -15,7 +15,7 @@ touch generic.hbs
 touch sample.ns.yml
 touch README.md
 ```
-Then you can return to [steps for creating templates](Creating-Templates), but if you haven't already you might read the section below for an overview.
+Then you can return to [steps for creating templates](Creating-Templates#editConfigFile), but if you haven't already you might read the section below for an overview.
 
 # Understanding the Folders
 Those are the essential ingredients to a template:
