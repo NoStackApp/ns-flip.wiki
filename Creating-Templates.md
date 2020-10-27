@@ -34,13 +34,10 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 
 5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
      ```
-    codeName: <SampleName>
-    
     template:
       dir: <$TEMPLATE>
       name: <TemplateName>
-      version: 1.0
-    
+      version: 1.0    
     ```
    
 # Specify a Setup Code Sequence
