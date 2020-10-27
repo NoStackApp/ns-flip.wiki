@@ -15,7 +15,7 @@ If you regularly create similar code bases, you could save yourself a lot of tim
 For instance, an app development company usually evolves fairly consistent preferred architectures.  `ns-flip` makes them much easier to use and to update.
 
 # Outsourcing
-It is hard to coordinate between developers.  They all prefer to do things in slightly different ways.  But maintaining a clear separation between templated and custom code makes it far simpler to hire someone for a single change that won't affect the rest of the code.
+It is hard to coordinate between developers.  They tend to prefer to do things in different ways.  But maintaining a clear separation between templated and custom code makes it far simpler to hire someone for a single change that won't affect the rest of the code.
 
 Also, it can be much cheaper. Rather than having to hire someone capable of architecting it, you can hire a basic developer at a fraction of the cost.  They will have to understand much less, and they can do a lot less damage, because their code is limited to designated custom locations.
 
