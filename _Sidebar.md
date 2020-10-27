@@ -1,5 +1,7 @@
 [Home](Home)
 
+[Uses](Uses)
+
 # Custom Updates
 * [Getting Started](Adding-Custom-Code)
 * [Safe Custom Code](Safe-Custom-Code)
@@ -16,7 +18,7 @@
 * [Handlebars in `ns-flip`](Handlebars-in-ns-flip)
 * Detailed Info
     * [Basic Folder Structure](Basic-Folder-Structure)
-    * [Placeholder Apps](Placeholder-App-Creation)
+    * [Placeholder Code Generator](Placeholder-Code-Creation)
     * [Making Files Customizable](Making-Files-Customizable)
     * Standard Files
         * [Config File](Config-File)
