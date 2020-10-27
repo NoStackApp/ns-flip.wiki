@@ -23,7 +23,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ```console
     SAMPLE=~/projects/latest
     ```
-<a name="createTemplateDir"></a>4. Create a `$TEMPLATE` directory:
+    <a name="createTemplateDir"></a>4. Create a `$TEMPLATE` directory:
     ```console
    TEMPLATE=~/ns/templates/ns-template-<description>
    mkdir $TEMPLATE
