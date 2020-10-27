@@ -30,16 +30,19 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ``` 
     We are recommending that you call the file `ns-template-<description>`, so that if you decide to release it on `npm` it will be easy for people who want to use `ns-flip` templates to find.
 
-    Then [create the basic directories](Basic-Folder-Structure).  
+    Then create the [basic directories](Basic-Folder-Structure).  
 
-5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting texts as appropriate between less than and greater than signs:
+5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting as appropriate between the less than and greater than signs:
      ```
-    template:
-      dir: <$TEMPLATE>
-      name: <TemplateName>
-      version: 1.0    
+    name: <Template Name>
+    version: 1.0
+    category: <Description>
     ```
+   For `category`, currently you can put whatever you'd like to describe it.  You could probably put the name of a common Framework if it's relevant.  
    
+   The category may be used soon for classification in a registry of shared templates.  In theory, is should be possible to switch between templates of a shared type that meet criteria. You may also create switchable templates yourself, which will allow you to switch between various looks or other options.
+   
+    
 # Specify a Setup Code Sequence
 1. You can create your own _placeholder_ code, analogous to `create-react-app` for React.  Follow the instructions in [Placeholder App Creation](Placeholder-App-Creation). 
 
