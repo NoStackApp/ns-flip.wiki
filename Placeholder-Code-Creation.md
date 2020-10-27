@@ -7,7 +7,7 @@ We assume that you are following the [steps to create a template](Creating-Templ
 
     Your goal here is to run any program or install any package that would be a common denominator for the type of code base that you are templating.  So any packages that are specific to business logic that it only relevant to `$SAMPLE` should be ignored here.
 
-2. Specify the setup sequence as described in the [next section](#specification-of-the-setup-sequence). 
+2. Specify the setup sequence as described in the [next section](#setup-specification). 
 
 3. Generate a starter to confirm that your setup code is generating a code base.
     ```console
@@ -24,8 +24,10 @@ We assume that you are following the [steps to create a template](Creating-Templ
       ✔ Add Meta-Data
     ```
     You can inspect the code in $STARTER and make sure that everything looks about right. You can always update things and try again, so don't worry too much.
+    
+    Then return to the [steps to create a template](Creating-Templates#setup-code-sequence)
 
-# Specification of the Setup Sequence
+# Setup Specification
 You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) as a model.
 
 There are four keys under `placeholderAppCreation`:

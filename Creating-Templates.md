@@ -47,8 +47,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
    
     
 # Setup Code Sequence
-1. Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
-
+Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
 # Decide Needed Files
 Now it's time to put in specific files.
