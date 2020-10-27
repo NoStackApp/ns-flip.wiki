@@ -10,7 +10,7 @@ Also, you can update a rapidly changing tool without leaving your legacy users s
 You might even provide multiple templates with the same input types, so that potential adopters can decide which best suits their needs.
 
 # Standard Code Base Creation 
-If you regularly create similar code bases, you could sve yourself a lot of time.  Not just creating them, but also maintaining them over time.
+If you regularly create similar code bases, you could save yourself a lot of time.  Not just creating them, but also maintaining them over time.
 
 For instance, an app development company usually evolves fairly consistent preferred architectures.  `ns-flip` makes them much easier to use and to update.
 
