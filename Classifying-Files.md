@@ -1,4 +1,4 @@
-#File Types
+# File Types
 `ns-flip` supports any combination of three types of files:
 * **standard**: the same file will appear (but maybe with custom sections) in every generated code base.
 * **custom static**: the number of files will vary from code base to code base, but are static.
@@ -24,3 +24,5 @@ If the classification of files in a sample code base that you are templating con
     Otherwise, it's **dynamic**.
     
     Another way of saying that is that if the ns file could have a specific list of instances for the file, then it's static.  For instance, a list of commands in a CLI would be static, because it shouldn't change depending on a database.  But a list of available products on a marketplace web app will probably be dynamic. 
+
+After you've got a clarity about the files needed, return to [steps to create a template](Creating-Templates#classify-files).

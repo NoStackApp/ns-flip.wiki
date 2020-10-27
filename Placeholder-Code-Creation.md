@@ -25,7 +25,7 @@ We assume that you are following the [steps to create a template](Creating-Templ
     ```
     You can inspect the code in $STARTER and make sure that everything looks about right. You can always update things and try again, so don't worry too much.
     
-    Then return to the [steps to create a template](Creating-Templates#setup-code-sequence)
+    Then return to the [steps to create a template](Creating-Templates#setup-code-sequence).
 
 # Setup Specification
 You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) as a model.

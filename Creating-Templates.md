@@ -56,6 +56,10 @@ Now it's time to put in specific files.
     diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
     ```
     You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
+
+    You may realize that you have to run additional setup commands (e.g. `git init $appDir`).
+
+    You may need to modify the diff command to add extra excusions e.g. `--exclude=.git`. 
     
     The only important thing is to note any new files in `$SAMPLE` and files that are changed.
 
@@ -66,6 +70,7 @@ Now it's time to put in specific files.
     Only in /home/fred/ns/samples/latest/src: pushChanges.ts
     ```
 
+    <a name="classify-files"></a>
 2. from the list of new or changed files, [classify each file](Classifying-Files) as standard, custom static or custom dynamic, or not related to the template.
 
     In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
