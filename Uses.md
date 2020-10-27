@@ -19,3 +19,9 @@ It is hard to coordinate between developers.  They all prefer to do things in sl
 
 Also, it can be much cheaper. Rather than having to hire someone capable of architecting it, you can hire a basic developer at a fraction of the cost.  They will have to understand much less, and they can do a lot less damage, because their code is limited to designated custom locations.
 
+# Simplified Maintenance
+Even if you build a tool from scratch, it can be a chore to keep it updated with the latest packages.
+  
+Sometimes, if a tool that you used comes up with a major release, it can be a hard to upgrade your code that was generated with the tool.
+  
+Sometimes, you find that you want to update your architecture entirely.  In some cases, the custom code that you are porting might be very small, and you may even be able to replace your template but reuse the same custom code for a simple porting.
