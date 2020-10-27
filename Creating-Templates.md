@@ -34,18 +34,9 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 
     Then create the [basic directories](Basic-Folder-Structure).  
 
-    <a name="editConfigFile"></a>
-5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting as appropriate between the less than and greater than signs:
-     ```
-    name: <Template Name>
-    version: 1.0
-    category: <Description>
-    ```
-   For `category`, currently you can put whatever you'd like to describe it.  You could probably put the name of a common Framework if it's relevant.  
-   
-   The category may be used soon for classification in a registry of shared templates.  In theory, is should be possible to switch between templates of a shared type that meet criteria. You may also create switchable templates yourself, which will allow you to switch between various looks or other options.
-   
-    
+    <a name="edit-config-file"></a>
+5. [Edit your config file](Config-File.md) `$TEMPLATE/config.yml` to contain basic template info and the `dirs`.
+
 # Setup Code Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
@@ -74,6 +65,8 @@ Now it's time to put in specific files.
 2. from the list of new or changed files, [classify each file](Classifying-Files) as standard, custom static or custom dynamic, or not related to the template.
 
     In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
+    
+3. The simplest thing to do may be to create a `custom` directory in `$SAMPLE` and then move the purely business logic files to there right way.  Then you can add an `--exclude=custom` to your `diff` and call it again.
 
 # Add Files
 1. Follow the instructions in [Build the Standard Directory](Standard-Directory) with all of standard files.
