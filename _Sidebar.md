@@ -26,5 +26,5 @@
     * File Types
         * [Classifying Files](Classifying-Files)
         * [Standard Directory](Standard-Directory)
-        * [Static Files](Static-Data-Types.md)
+        * [Static Files](Static-Data-Types)
         * [Dynamic Files](Dynamic-Files)

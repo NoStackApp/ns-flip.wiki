@@ -35,7 +35,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     Then create the [basic directories](Basic-Folder-Structure).  
 
     <a name="edit-config-file"></a>
-5. [Edit your config file](Config-File.md) `$TEMPLATE/config.yml` to contain basic template info and the `dirs`.
+5. [Edit your config file](Config-File) `$TEMPLATE/config.yml` to contain basic template info and the `dirs`.
 
 # Setup Code Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
