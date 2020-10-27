@@ -1,14 +1,9 @@
 A template is a directory with certain expected files and folders.
 
-# Creating a New Template Directory
-Define a `$TEMPLATE` variable for a directory e.g.
-```
-TEMPLATE=~/ns/templates/myTemplate
-mkdir $TEMPLATE
-```
+If you are following the [steps for creating templates](Creating-Templates), you should have defined `$TEMPLATE` as a variable for a directory.
 
-Create a new template directory and some basic elements.  
-
+# Creating The Directories
+Now you add the basics to the template.  
 ```
 cd $TEMPLATE
 mkdir standard
@@ -21,7 +16,7 @@ touch sample.ns.yml
 touch README.md
 ```
 
-# Template Essentials
+# Understanding the Folders
 Those are the essential ingredients to a template:
 1. `standard` contains a directory that forms the basis for any code base directory that will be created from your code.  The standard files  and folders will always be there.  Every file is a handlebars file, and should contain an `.hbs` extension.
 2. See [partials](Handlebars-in-ns-flip#partials) for an understanding of the `partials` directory. 

@@ -25,9 +25,10 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ```
 4. Create a `$TEMPLATE` directory:
     ```console
-   TEMPLATE=~/ns/templates/ns-template-oclifMulti
+   TEMPLATE=~/ns/templates/ns-template-<description>
+   mkdir $TEMPLATE
     ``` 
-    We are recommending that you call the file `ns-template-<description>`, so that if you decide to release it on `npm` it will be easy to find.
+    We are recommending that you call the file `ns-template-<description>`, so that if you decide to release it on `npm` it will be easy for people who want to use `ns-flip` templates to find.
 
     Then [create the basic directories](Basic-Folder-Structure).  
 
