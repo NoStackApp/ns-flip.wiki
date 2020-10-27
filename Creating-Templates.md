@@ -23,7 +23,9 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ```console
     SAMPLE=~/projects/latest
     ```
-    <a name="createTemplateDir"></a>4. Create a `$TEMPLATE` directory:
+    
+    <a name="createTemplateDir"></a>
+4. Create a `$TEMPLATE` directory:
     ```console
    TEMPLATE=~/ns/templates/ns-template-<description>
    mkdir $TEMPLATE
@@ -32,7 +34,9 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 
     Then create the [basic directories](Basic-Folder-Structure).  
 
-<a name="editConfigFile"></a>5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting as appropriate between the less than and greater than signs:
+    <a name="editConfigFile"></a>
+    
+5. Edit your config file `$TEMPLATE/config.yml`.  Add the following, substituting as appropriate between the less than and greater than signs:
      ```
     name: <Template Name>
     version: 1.0
