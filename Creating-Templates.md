@@ -6,7 +6,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 
 # Create New Template
 1. Install the cli:
-    ```
+    ```console
     npm i -g ns-flip
     ```
    Alternatively, run `npx ns-flip` instead of `ns` when calling commands.
@@ -53,7 +53,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 # Decide Needed Files
 Now it's time to put in specific files.
 1. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
-    ```
+    ```console
     diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
     ```
     You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
