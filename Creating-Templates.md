@@ -46,25 +46,9 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
    The category may be used soon for classification in a registry of shared templates.  In theory, is should be possible to switch between templates of a shared type that meet criteria. You may also create switchable templates yourself, which will allow you to switch between various looks or other options.
    
     
-# Specify a Setup Code Sequence
+# Setup Code Sequence
 1. Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
-2. Generate a starter to confirm that your setup code is generating a code base.
-    ```
-    STARTER=$STARTERS/temp
-    ns newstarter -t $TEMPLATE -s $STARTER
-    ```
-    You should see this:
-    ```
-    ? ns newstarter -t $TEMPLATE -s $STARTER
-      ✔ Create Starter Directory
-      ✔ Execute Pre-Commands
-      ✔ Install General Packages...
-      ✔ Install Dev Packages...
-      ✔ Add Meta-Data
-    ```
-    
-    Make sure that everything looks about right.
 
 # Decide Needed Files
 Now it's time to put in specific files.
