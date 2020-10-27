@@ -78,8 +78,3 @@ dataFunctionTypes:
 * `dataFunctionTypes`
    [More documentation is planned shortly for data function types types.]
 
-## Create Static Data Template Files
-Now look at your sample static files.  Create types of files that you will offer and insert an `.hbs` file into standard for each.
-
-See more about declaration of static file types in [Static Files](Static-Files).
-
