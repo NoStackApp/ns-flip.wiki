@@ -2,6 +2,7 @@ The [ns-flip](https://github.com/NoStackApp/ns-flip) CLI supports reapplying tem
 
 That potentially divides up the burden of code maintenance.  A developer of a site can focus entirely on custom content, and a template maintainer can handle the higher-level architecting and package updates. A programmer can handle the custom changes. There are several [benefits](Uses) to this.
 
+<a name="distributed-maintenance"></a>
 ![](images/distributed-maintenance.png)
 
 # Documentation

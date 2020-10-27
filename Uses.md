@@ -1,4 +1,4 @@
-There are a few use cases for this.
+There are a number of common use cases for `ns-flip`.  Most take advantage of [distributed maintenance](Home#distributed-maintenance).
 
 # Promotion
 Maybe you want to promote a particular framework or tool with templates.
