@@ -11,6 +11,8 @@
 * Instructions for using a template added to the `meta` directory.
 * Input fields in `ns.yml` files to accept fields defined in another file. 
 * `ns.yml` interactive generator.
+* Add to config a `vars` list that allows for various variables in `placeholderAppCreation`.  Currently, just `$appDir` is supported. 
+
 
 # Suggestions
 Please [send suggestions](https://spectrum.chat/ns-flip/ideas?tab=posts) in our Spectrum community.

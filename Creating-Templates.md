@@ -48,53 +48,9 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 # Setup Code Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
+<a name="decide-needed-files"></a>
 # Decide Needed Files
-Now it's time to figure out how to add the proper files.  
-
-Remember that our goal is that you can completely regenerate `$SAMPLE` with your template.  So in short, you have to figure out the differences between $SAMPLE and $STARTER, then classify them into types of files.
-
-1. `diff` the directories $SAMPLE and $STARTER (excluding certain directories like `node_modules`) to find all of the missing files to add.
-
-    Here's an example diff call that sorts the results and sends them to a file.  Some `sed` commands then make the file more readable.  
-    
-    Note that there are some `exclude` statements added.  Depending on what you've got, you might change those or consider whether others are also worth adding.
-
-    ```console
-    DIFFS_FILE=$NS_DIR/diffs
-    diff -qr --exclude=node_modules \
-             --exclude=.git \
-             --exclude=.idea  \
-        $SAMPLE/ $STARTER/ \
-        | sort > $DIFFS_FILE
-    sed -i "s|$SAMPLE|\$SAMPLE|g" $DIFFS_FILE
-    sed -i "s|$STARTER|\$STARTER|g" $DIFFS_FILE
-    sed -i "s|: |\/|g" $DIFFS_FILE
-    sed -i "s|Only in \$SAMPLE/|not being generated: |g" $DIFFS_FILE
-    sed -i "s|Only in \$STARTER/|new added: |g" $DIFFS_FILE
-    ```
-   
-   You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
-
-   You may realize that you have to run additional setup commands (e.g. `git init $appDir`).
-
-   You may need to modify the diff command to add extra excusions e.g. `--exclude=.git`. 
-    
-   The only important thing is to note any new files in `$SAMPLE` and files that are changed.
-
-    Here's a very short example:
-   
-    ```
-    Only in /home/fred/ns/starters/latest/: meta
-    Only in /home/fred/ns/samples/latest/src/commands: push.ts
-    Only in /home/fred/ns/samples/latest/src: pushChanges.ts
-    ```
-
-    <a name="classify-files"></a>
-2. from the list of new or changed files, [classify each file](Classifying-Files) as standard, custom static or custom dynamic, or not related to the template.
-
-    In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
-    
-3. The simplest thing to do may be to create a `custom` directory in `$SAMPLE` and then refactor over to there the purely business logic files.  Then you can add an `--exclude=custom` to your `diff` and call it again.
+Follow the instructions to [find your needed files](Find-Needed-Files) by comparing `$SAMPLE` to `$STARTER`.
 
 # Add Files
 1. Follow the instructions in [Build the Standard Directory](Standard-Directory) with all of standard files.
