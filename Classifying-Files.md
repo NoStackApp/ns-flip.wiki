@@ -5,6 +5,7 @@
 * **custom dynamic**: the number of files will vary even within a single code base, being determined dynamically.
 
 Ask these questions to decide what a file is:
+
 ![](images/classification-of-files.png)
 
 Basically, if you are generating instances of something from a query, it's dynamic.  Otherwise, it's static.
