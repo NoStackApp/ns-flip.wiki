@@ -4,7 +4,7 @@ If your sample you are templating has a type of file that you want to allow your
 
     You then can modify it by adding any partials or helpers that you'd like.
     
-2. Add the name under `static` to the config file:
+2. Add the name under `static` to the config file.  Here's one for a file named `command.hbs`:
     ```
     static:
       command:
@@ -14,6 +14,5 @@ If your sample you are templating has a type of file that you want to allow your
     ```
     dirs:
       static: src/static
-      specs: array
     ``` 
-4. You can modify the handlebars file to make it customizable, and also to use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.  You can also create helper functions that get data out of 
+4. You can modify the handlebars file to make it customizable, and also use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.  You can also take advantage of a completely flexible `specs` section that can be set in an 

@@ -45,6 +45,16 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     <a name="edit-config-file"></a>
 5. [Edit your config file](Config-File) `$TEMPLATE/config.yml` to contain basic template info and the `dirs`.
 
+6. Edit $TEMPLATE/sample.ns.yml and insert the following, replacing appropriately the contents between the less than and greater than signs:
+```
+userClass: user
+codeName: MyApp
+template:
+  dir: <$TEMPLATE>
+  name: <Template name>
+  version: 1.0
+```
+
 # Setup Code Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
