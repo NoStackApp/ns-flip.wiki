@@ -55,7 +55,9 @@ Remember that our goal is that you can completely regenerate `$SAMPLE` with your
 
 1. `diff` the directories $SAMPLE and $STARTER (excluding certain directories like `node_modules`) to find all of the missing files to add.
 
-    Here's an example diff call that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  Depending on what you've got, you might change those or consider whether others are also worth adding.
+    Here's an example diff call that sorts the results and sends them to a file.  Some `sed` commands then make the file more readable.  
+    
+    Note that there are some `exclude` statements added.  Depending on what you've got, you might change those or consider whether others are also worth adding.
 
     ```console
     DIFFS_FILE=$NS_DIR/diffs
@@ -63,8 +65,12 @@ Remember that our goal is that you can completely regenerate `$SAMPLE` with your
              --exclude=.git \
              --exclude=.idea  \
         $SAMPLE/ $STARTER/ \
-        | sort > $DIFFS_FILE    
-   
+        | sort > $DIFFS_FILE
+    sed -i "s|$SAMPLE|\$SAMPLE|g" $DIFFS_FILE
+    sed -i "s|$STARTER|\$STARTER|g" $DIFFS_FILE
+    sed -i "s|: |\/|g" $DIFFS_FILE
+    sed -i "s|Only in \$SAMPLE/|not being generated: |g" $DIFFS_FILE
+    sed -i "s|Only in \$STARTER/|new added: |g" $DIFFS_FILE
     ```
    
    You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
