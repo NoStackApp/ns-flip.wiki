@@ -13,13 +13,15 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
    
 2. set up a few recommended directories to simplify things:
     ```console
-    mkdir ~/ns
-    mkdir ~/ns/templates
-    mkdir ~/ns/starters
-    mkdir ~/ns/samples
-    TEMPLATES=~/ns/templates
-    STARTERS=~/ns/starters
-    SAMPLES=~/ns/samples
+    NS_DIR=~/ns
+    TEMPLATES=$NS_DIR/templates
+    STARTERS=$NS_DIR/starters
+    SAMPLES=$NS_DIR/samples
+
+    mkdir $NS_DIR
+    mkdir $TEMPLATES
+    mkdir $STARTERS
+    mkdir $SAMPLES
     ```
 3. identify a sample code base to serve as a model for your template.
     ```console
@@ -56,12 +58,12 @@ Remember that our goal is that you can completely regenerate `$SAMPLE` with your
     Here's an example diff call that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  Depending on what you've got, you might change those or consider whether others are also worth adding.
 
     ```console
-    $DIFFS_FILE=~/ns/diffs
+    DIFFS_FILE=$NS_DIR/diffs
     diff -qr --exclude=node_modules \
              --exclude=.git \
              --exclude=.idea  \
         $SAMPLE/ $STARTER/ \
-        | sort > diffs    
+        | sort > $DIFFS_FILE    
    
     ```
    
