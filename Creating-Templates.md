@@ -42,19 +42,31 @@ Follow the instructions to [create your own _placeholder_ code generator](Placeh
 
 # Decide Needed Files
 Now it's time to put in specific files.
-1. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add:
+1. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
+
+    Here's an example that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  You might consider whether others are also worth adding.
+
     ```console
-    diff -qr --exclude=node_modules $SAMPLE/ $STARTER/
+    $DIFFS_FILE=~/ns/diffs
+    diff -qr --exclude=node_modules \
+             --exclude=custom \
+             --exclude=.git \
+             --exclude=.idea  \
+        pivotateraw/ pivotaterawgen/ \
+        | sort > diffs    
+   
     ```
-    You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
+   
+   You may have a number of differences that are only due to a different name or something.  Those you can just ignore.  You also should expect to see a `$STARTER/meta` directory that does not exist in your sample app.  
 
-    You may realize that you have to run additional setup commands (e.g. `git init $appDir`).
+   You may realize that you have to run additional setup commands (e.g. `git init $appDir`).
 
-    You may need to modify the diff command to add extra excusions e.g. `--exclude=.git`. 
+   You may need to modify the diff command to add extra excusions e.g. `--exclude=.git`. 
     
-    The only important thing is to note any new files in `$SAMPLE` and files that are changed.
+   The only important thing is to note any new files in `$SAMPLE` and files that are changed.
 
     Here's a very short example:
+   
     ```
     Only in /home/fred/ns/starters/latest/: meta
     Only in /home/fred/ns/samples/latest/src/commands: push.ts
