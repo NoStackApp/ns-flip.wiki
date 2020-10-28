@@ -48,6 +48,8 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 # Setup Code Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
+The whole thing is controlled by `placeholderAppCreation` in `$TEMPLATE/config.yml`.
+
 <a name="decide-needed-files"></a>
 # Decide Needed Files
 Follow the instructions to [find your needed files](Find-Needed-Files) by comparing `$SAMPLE` to `$STARTER`.
