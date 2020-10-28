@@ -41,7 +41,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
 # Decide Needed Files
-Now it's time to figure out how to add the proper files.  In short, you have to figure out the difference between $SAMPLE and $
+Now it's time to figure out how to add the proper files.  In short, you have to figure out the differences between $SAMPLE and $STARTER, then classify them into types of files.
 
 1. `diff` the directories $SAMPLE and $STARTER (excluding certain directories like `node_modules`) to find all of the missing files to add.
 
