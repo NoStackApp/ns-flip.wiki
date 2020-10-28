@@ -41,18 +41,18 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
 # Decide Needed Files
-Now it's time to put in specific files.
-1. `diff` the directories $SAMPLE and $STARTER (excluding `node_modules`) to find all of the missing files to add.
+Now it's time to figure out how to add the proper files.  In short, you have to figure out the difference between $SAMPLE and $
 
-    Here's an example that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  You might consider whether others are also worth adding.
+1. `diff` the directories $SAMPLE and $STARTER (excluding certain directories like `node_modules`) to find all of the missing files to add.
+
+    Here's an example that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  Depending on what you're got, you might change those or consider whether others are also worth adding.
 
     ```console
     $DIFFS_FILE=~/ns/diffs
     diff -qr --exclude=node_modules \
-             --exclude=custom \
              --exclude=.git \
              --exclude=.idea  \
-        pivotateraw/ pivotaterawgen/ \
+        $SAMPLE/ $STARTER/ \
         | sort > diffs    
    
     ```
@@ -78,7 +78,7 @@ Now it's time to put in specific files.
 
     In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
     
-3. The simplest thing to do may be to create a `custom` directory in `$SAMPLE` and then move the purely business logic files to there right way.  Then you can add an `--exclude=custom` to your `diff` and call it again.
+3. The simplest thing to do may be to create a `custom` directory in `$SAMPLE` and then refactor over to there the purely business logic files.  Then you can add an `--exclude=custom` to your `diff` and call it again.
 
 # Add Files
 1. Follow the instructions in [Build the Standard Directory](Standard-Directory) with all of standard files.
