@@ -1,4 +1,5 @@
 # Immediate Plans
+* Copy over the custom directory when regenerating. [That is an active issue.]
 * Add a default test before generating unless `--force` is used
 * Allow sample.custom.json for a starter.  A starter could optionally be a fully customized app.
 * Remove the extra tags in custom delimiters (They are no longer necessary in the current implementation)
