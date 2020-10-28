@@ -14,5 +14,6 @@ If your sample you are templating has a type of file that you want to allow your
     ```
     dirs:
       static: src/static
+      specs: array
     ``` 
-4. You can modify the handlebars file to make it customizable, and also to use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.
+4. You can modify the handlebars file to make it customizable, and also to use any of the `ns-flip` context that you need to generate the file correctly, e.g. the name.  You can also create helper functions that get data out of 
