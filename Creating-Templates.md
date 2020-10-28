@@ -51,7 +51,7 @@ Follow the instructions to [create your own _placeholder_ code generator](Placeh
 The whole thing is controlled by `placeholderAppCreation` in `$TEMPLATE/config.yml`.
 
 <a name="decide-needed-files"></a>
-# Decide Needed Files
+# Identify Needed Files
 Follow the instructions to [find your needed files](Find-Needed-Files) by comparing `$SAMPLE` to `$STARTER`.
 
 # Add Files
