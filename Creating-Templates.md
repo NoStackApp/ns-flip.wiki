@@ -16,13 +16,19 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     mkdir ~/ns
     mkdir ~/ns/templates
     mkdir ~/ns/starters
-   TEMPLATES=~/ns/templates
-   STARTERS=~/ns/starters
+    mkdir ~/ns/samples
+    TEMPLATES=~/ns/templates
+    STARTERS=~/ns/starters
+    SAMPLES=~/ns/samples
     ```
 3. identify a sample code base to serve as a model for your template.
     ```console
-    SAMPLE=~/projects/latest
+   
+    ORIGINAL_SAMPLE=~/projects/coolApp
+   cp -r $ORIGINAL_SAMPLE $SAMPLES/coolApp
+   SAMPLE=$SAMPLES/coolApp
     ```
+   You could actually use the original sample, but making a copy will let you play around with the contents, which will make it easier to confirm that your template is producing the right results.
     
     <a name="createTemplateDir"></a>
 4. Create a `$TEMPLATE` directory:
@@ -41,11 +47,13 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
 # Decide Needed Files
-Now it's time to figure out how to add the proper files.  In short, you have to figure out the differences between $SAMPLE and $STARTER, then classify them into types of files.
+Now it's time to figure out how to add the proper files.  
+
+Remember that our goal is that you can completely regenerate `$SAMPLE` with your template.  So in short, you have to figure out the differences between $SAMPLE and $STARTER, then classify them into types of files.
 
 1. `diff` the directories $SAMPLE and $STARTER (excluding certain directories like `node_modules`) to find all of the missing files to add.
 
-    Here's an example that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  Depending on what you're got, you might change those or consider whether others are also worth adding.
+    Here's an example diff call that sorts the results and sends them to a file.  Note that there are some `exclude` statements added.  Depending on what you've got, you might change those or consider whether others are also worth adding.
 
     ```console
     $DIFFS_FILE=~/ns/diffs
