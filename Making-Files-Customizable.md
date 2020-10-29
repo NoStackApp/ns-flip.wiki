@@ -30,7 +30,7 @@ Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it
  ## Sections
 In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).
 
-Divide up your code as much as possible into sections.  Inevitably`, your users will sometimes need to replace sections.  
+Divide up your code as much as possible into sections.  Inevitably, your users will sometimes need to replace sections.  
 
 As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  
 
