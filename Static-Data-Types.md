@@ -64,4 +64,4 @@ If your sample you are templating has a type of file that you want to allow your
 
 5. Check out [Handlebars in ns-flip](Handlebars-in-ns-flip) for an understanding of how to modify the file by adding any partials or helpers that you'd like.
 
-6. At any point, you can generate a starter and then try [building a code base](Building-Code-Bases) and make sure it is generating the right files. 
+6.  You probably should at this point [test your template output](Test-Template-Output). Just keep updating it until you are producing a working version of $SAMPLE that was generated from your template!

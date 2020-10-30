@@ -13,5 +13,5 @@ Each of the above roles receives separate documentation:
 
 # Connect
 * [Get Help](https://spectrum.chat/ns-flip/support?tab=posts)
-* [Planned Changes](Plans)
 * [Community](https://spectrum.chat/ns-flip)
+* [Planned Changes](Plans)
