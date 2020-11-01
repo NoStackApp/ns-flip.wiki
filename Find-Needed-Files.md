@@ -21,13 +21,13 @@ DIFFS_FILE=$NS_DIR/diffs
 diff -qr --exclude=node_modules \
          --exclude=.git \
          --exclude=.idea  \
-    $SAMPLE/ $STARTER/ \
-    | sort > $DIFFS_FILE
-sed -i "s|$SAMPLE|\$SAMPLE|g" $DIFFS_FILE
-sed -i "s|$STARTER|\$STARTER|g" $DIFFS_FILE
-sed -i "s|: |\/|g" $DIFFS_FILE
-sed -i "s|Only in \$SAMPLE/|not being generated: |g" $DIFFS_FILE
-sed -i "s|Only in \$STARTER/|new added: |g" $DIFFS_FILE
+    $SAMPLE/ $CODE/ | sort \
+    | sed "s|$SAMPLE|\$SAMPLE|g" \
+    | sed "s|$CODE|\$CODE|g" \
+    | sed "s|: |\/|g" \
+    | sed "s|Only in \$SAMPLE/|not being generated: |g" \
+    | sed "s|Only in \$CODE/|new added: |g" \
+   > $DIFFS_FILE
 ```
    
 Here's a sample output:
@@ -62,7 +62,7 @@ You see in the above sample that:
 
 We will deal with each separately.
 ## Remove New Added File Diffs
-These can be either necessary (such as `meta`, needed by any code base) or superfluous.  In the above case, it happens that `hello` is a test that is generated automatically by a tool that was used in the setup sequence.  
+These can be either necessary (such as `meta`, needed by any code base) or superfluous.  In the above case, it happens that `hello` is a test generated automatically by a tool that was used in the setup sequence.  
 
 The second type of files should be removed.  That can be done with a call to `rm` in `placeholderAppCreation.preCommands` in the config file:
 

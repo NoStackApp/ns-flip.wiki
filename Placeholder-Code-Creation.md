@@ -11,8 +11,9 @@ We assume that you are following the [steps to create a template](Creating-Templ
 
 3. Generate a starter to confirm that your setup code is generating a code base.
     ```console
-    STARTER=$STARTERS/temp
-    ns newstarter -t $TEMPLATE -s $STARTER
+    STARTER=$STARTERS/starter
+    CODE=$SAMPLES/code
+    ns newstarter -t $TEMPLATE -s $STARTER -c $CODE -f
     ```
     You should see this:
     ```console

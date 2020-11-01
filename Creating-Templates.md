@@ -25,7 +25,6 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ```
 3. identify a sample code base to serve as a model for your template.
     ```console
-   
    ORIGINAL=~/projects/coolApp
    SAMPLE=$SAMPLES/sample
    cp -r $ORIGINAL $SAMPLES/sample
