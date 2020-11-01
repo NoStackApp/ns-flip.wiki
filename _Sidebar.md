@@ -24,6 +24,7 @@
         * [Config File](Config-File)
         * [README File](README-File)
     * File Types
+        * [Find Needed Files](Find-Needed-Files)
         * [Classifying Files](Classifying-Files)
         * [Standard Directory](Standard-Directory)
         * [Static Files](Static-Data-Types)
