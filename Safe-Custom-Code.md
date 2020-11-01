@@ -10,9 +10,9 @@ The following types of changes are preserved:
 You may insert any code that your app requires within *pre-designated* locations.  Please note that you cannot add one yourself that wasn't generated from the template!  A custom code location is currently specified with commented out delimiters at the beginning and end, as follows:
 
 ```
-// ns__custom_start unit: <unit name> comp: <component  name> loc: <location name>
+// ns__custom_start <location name>
 …  custom code inserted here…
-// ns__custom_end unit: <unit name> comp: <component  name> loc: <location name>
+// ns__custom_end unit: <location name>
 ```
 
 That code should be replaced completely after a generation, and is ideal.  If you feel a need to add custom code somewhere else in a file, contact your template maintainer and explain why you think that a custom section should be designated in the precise file and location.
@@ -31,7 +31,7 @@ The files contain several sections which can be replaced by your own code.  They
 Please note that, even though your replacement will be preserved, that doesn't mean that the code might not be broken when regenerated.  For instance, if in the future the ns file changes and there's a different hierarchy in a unit, a query might change as well on the back end, breaking your replaced code.   So it’s always preferred to used custom code sections rather than to replace code.  And in general, it's better to replace a subsection than a larger section.  
 
 But, often replacement code will be necessary somewhere in a code base. To replace a section, change the commented out delimiters as follows, and then your changes to the code within will persist:
-
+<unit name> comp: <component  name> loc: 
 ```
 // ns__start_replacement <location name>
 …  replaceable here…
