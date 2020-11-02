@@ -18,7 +18,7 @@
 * [Handlebars in `ns-flip`](Handlebars-in-ns-flip)
 * Detailed Info
     * [Basic Folder Structure](Basic-Folder-Structure)
-    * [Placeholder Code Generator](Placeholder-Code-Creation)
+    * [Setup Sequence](Setup-Sequence)
     * [Making Files Customizable](Making-Files-Customizable)
     * Standard Files
         * [Config File](Config-File)

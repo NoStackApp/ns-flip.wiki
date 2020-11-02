@@ -55,7 +55,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
     ```
 
 # Create Setup Sequence
-Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
+Follow the instructions to [create your own _placeholder_ code generator](Setup-Sequence), analogous to `create-react-app` for React.
 
 In short, find a $SAMPLE code base from which you would like to template.  Soon your $TEMPLATE will be generating a $STARTER and sample $CODE.
 

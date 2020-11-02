@@ -31,7 +31,7 @@ Then start over with step 1 until no differences remain.
 Following is more detail for the third step.
 
 # Resolve Differences
-One assumption here is that you know what the files in $SAMPLE do.  That should be true if you created it yourself, because your [Setup Sequence](Placeholder-Code-Creation) should have gotten you to where you were before you added any files.
+One assumption here is that you know what the files in $SAMPLE do.  That should be true if you created it yourself, because your [Setup Sequence](Setup-Sequence) should have gotten you to where you were before you added any files.
 
 As the diagram above shows, essentially we will update `$TEMPLATE` and `$SAMPLE` until `$CODE` and `$SAMPLE` are the same.  Where the diagram says "change $TEMPLATE", that may mean to [classify a file only in $SAMPLE](#classify-remaining-files).  Or, if there's just a difference in a file, you can figure out what you need to do to change the generation.
  
