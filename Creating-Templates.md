@@ -12,7 +12,7 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
    Alternatively, run `npx ns-flip` instead of `ns` when calling commands.
    
 2. call
-    ```
+    ```console
     ns newtemplate
     ``` 
     and answer the questions there.  If you want to see what the command did, you can also see how to [do it manually]().
