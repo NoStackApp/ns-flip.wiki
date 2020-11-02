@@ -1,6 +1,9 @@
+Steps to create the setup sequence:
+![](images/setup-sequence-steps.png)
+
 `ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  You can think of it as the equivalent of what `create-react-app` is for a React application. So if you want the world to use a certain type of app, you can make a placeholder version quickly with `ns-flip`.  
 
-# Instructions
+# Steps
 We assume that you are following the [steps to create a template](Creating-Templates), and have already defined in a console session a `$SAMPLE` path to an application from which to template.  Also, that you have defined `$TEMPLATE` as the path to your template.
 
 1. Come up with a list of programs that you executed and packages you installed to create `$SAMPLE`.  (If you didn't create `$SAMPLE`, and you don't know whether they called any special tools, you'll just have to figure out what packages to install.)  
@@ -26,7 +29,9 @@ We assume that you are following the [steps to create a template](Creating-Templ
     ```
     You can inspect the code in $STARTER and make sure that everything looks about right. You can always update things and try again, so don't worry too much.
     
-    Then return to the [steps to create a template](Creating-Templates#setup-code-sequence).
+Then return to the [steps to create a template](Creating-Templates#setup-code-sequence).
+
+Following is more information if you need it.
 
 # Setup Specification
 You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) as a model.
@@ -49,13 +54,13 @@ The first time you do this, just try getting one step to work and running `newst
 ## **`interactive`** 
 You may start the process of generating code by running any number of interactive programs. These can even be bash scripts included in your template file.  You specify a list, and they get executed in the same order.  For each, provide:
 
-* `file`: the name of the command or bash script that you want to execute.  (Note: `npx` is usually the best option for a released package.  That lets you get the latest version and removes the need for a template user to have something installed globally. So, rather than running `oclif`, you would run `npx` and make `oclif` the first argument)  
+* `file` the name of the command or bash script that you want to execute.  (Note: `npx` is usually the best option for a released package.  That lets you get the latest version and removes the need for a template user to have something installed globally. So, rather than running `oclif`, you would run `npx` and make `oclif` the first argument)  
     
-* `arguments`: the list of arguments passed into the command.  These are strings.
+* `arguments` the list of arguments passed into the command.  These are strings.
 
     There is currently one general variable that you can use in `arguments`: `$appDir`.  The value of `$appDir` is whatever the name of the starter that gets passed by the user to `ns newstarter`.
 
-* `options` is an optional list of the options for [child_process](https://nodejs.org/api/child_process.html).  
+* `options` an optional list of the options for [child_process](https://nodejs.org/api/child_process.html).  
     
 An example of an `interactive` entry would be this:
     
