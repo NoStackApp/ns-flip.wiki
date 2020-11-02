@@ -16,9 +16,11 @@ Here are the steps to create a template:
     and answer the questions there.  If you want to see what the command did, you can also see how to [do it manually]().
     
 # Create Setup Sequence
-Follow the instructions to [create your own _placeholder_ code generator](Setup-Sequence), analogous to `create-react-app` for React.
+Follow the instructions to [create your own setup sequence](Setup-Sequence).
 
-In short, find a `$SAMPLE` code base from which you would like to template.  Soon `$TEMPLATE` will be generating a `$STARTER` and from it sample `$CODE`.
+In short, when you called `ns newtemplate` you identified a `$SAMPLE` code base from which you would like to template.  Soon `$TEMPLATE` will be generating a `$STARTER` and from it sample `$CODE` that runs any third party clis you used and adds other needed packages. 
+
+It's effectively like a placeholder generator, analogous to `create-react-app` for React.
 
 <a name="decide-needed-files"></a>
 
