@@ -1,26 +1,19 @@
-If you are following the [steps to create a template](Creating-Templates#decide-needed-files), you should by now have defined `$SAMPLE` and `$STARTER` environmental variables.   
+We will iterate through this cycle until $CODE and $SAMPLE are identical:
 
-Remember that our goal is that you can completely regenerate `$SAMPLE` with your template.  So in short, you have to figure out the differences between $SAMPLE and $STARTER, then classify them into types of files.
+![](images/add-needed-files.png)
 
-Here are the basic steps:
-1. Use `diff` to [identify differences](#using-diff)
-2. [Remove irrelevant discrepancies](#removing-irrelevant-files-and-discrepancies).  Modify your config file and possible `$SAMPLE` until you can repeat the `diff` test and be left with nothing but files that belong in your template
-3. [Classify](#classify-remaining-files) those remaining files as `standard`, `static` or `dynamic`.
 
-Following is more detail for each step.
+If you are following the [steps to create a template](Creating-Templates#decide-needed-files), you should by now have defined `$TEMPLATE`, `$SAMPLE`, `$STARTER` and `$CODE` environmental variables.   
 
-# Using diff
-`diff` the directories `$SAMPLE` and `$STARTER` (excluding certain directories like `node_modules`) to find all missing files to add.
+1. Whenever your template has changed, generate $CODE:
+```
+ns newstarter -t $TEMPLATE -s $STARTER -c $CODE -f
+```
 
-Here's an example diff call that sorts the results and sends them to a file.  Some `sed` commands then make the file more readable.  
-    
-Note that there are some `exclude` statements added.  Depending on your code base, you might change those statements or consider whether others are also worth adding.
-
-```console
-DIFFS_FILE=$NS_DIR/diffs
+2. Keep using `diff` to find the differences between $CODE and $SAMPLE:
+```
 diff -qr --exclude=node_modules \
          --exclude=.git \
-         --exclude=.idea  \
     $SAMPLE/ $CODE/ | sort \
     | sed "s|$SAMPLE|\$SAMPLE|g" \
     | sed "s|$CODE|\$CODE|g" \
@@ -29,8 +22,26 @@ diff -qr --exclude=node_modules \
     | sed "s|Only in \$CODE/|new added: |g" \
    > $DIFFS_FILE
 ```
-   
-Here's a sample output:
+You might add `--exclude` statements to include files that are different but that do not concern us.  For instance, `package.json` and `package-lock.json`.
+
+3. Resolve differences between `$CODE` and `$SAMPLE`.  By the end of this process, either one will be a version of your $ORIGINAL that is based upon `$TEMPLATE`.  
+
+Then start over with step 1 until no differences remain. 
+
+Following is more detail for the third step.
+
+# Resolve Differences
+One assumption here is that you know what the files in $SAMPLE do.  That should be true if you created it yourself, because your [Setup Sequence](Placeholder-Code-Creation) should have gotten you to where you were before you added any files.
+
+As the diagram above shows, essentially we will update `$TEMPLATE` and `$SAMPLE` until `$CODE` and `$SAMPLE` are the same.  Where the diagram says "change $TEMPLATE", that may mean to [classify a file only in $SAMPLE](#classify-remaining-files).  Or, if there's just a difference in a file, you can figure out what you need to do to change the generation.
+ 
+ When you classify a file as `standard`, `static` or `dynamic`, you can then see specific instructions to create it:
+  * [standard files](Standard-Directory)
+  * [static files](Static-Data-Types)
+  * [dynamic files](Dynamic-Files)
+
+## Example
+Here's a sample output from running the command in step 2:
 ```
 Files $SAMPLE/.eslintrc and $STARTER/.eslintrc differ
 Files $SAMPLE/package.json and $STARTER/package.json differ
@@ -54,14 +65,14 @@ new added: src/commands/hello.ts
 new added: test/commands/hello.test.ts
 ```
 
-# Removing Irrelevant Files and Discrepancies
-You see in the above sample that:
- * a few files are ["new added"](#remove-new-added-file-diffs), meaning that they do not exist in `$SAMPLE`.
- * 4 files are [different](#differing-files)
- * several in $SAMPLE are [not yet being generated](#files-not-being-generated)
+You see that the output has files that:
+ * ["differ"](#differing-files) (extra code is generated partly in $CODE and partly in $SAMPLE) 
+ * are ["not being generated"](#files-not-being-generated) (only in $SAMPLE)
+ * are ["new added"](#remove-new-added-file-diffs) (only in $CODE). 
 
 We will deal with each separately.
-## Remove New Added File Diffs
+
+## New Added File Diffs
 These can be either necessary (such as `meta`, needed by any code base) or superfluous.  In the above case, it happens that `hello` is a test generated automatically by a tool that was used in the setup sequence.  
 
 The second type of files should be removed.  That can be done with a call to `rm` in `placeholderAppCreation.preCommands` in the config file:
@@ -83,7 +94,7 @@ The second type of files should be removed.  That can be done with a call to `rm
         - $appDir/test/commands/hello.test.ts
 ```
 
-An added file or directory that is necessary can simply be copied over to $SAMPLE:
+An added file or directory that **is** necessary can simply be copied over to $SAMPLE:
 ```
 cp -r $STARTER/meta/ $SAMPLE/meta
 ```
@@ -94,7 +105,7 @@ The most important file to check for differences is the `package.json` if you've
 diff $STARTER/package.json $SAMPLE/package.json
 ```
 
-You need to be sure that any discrepancies in version or in packages are due to custom changes not relevant to the template.  For instance, if $SAMPLE contains a package that is not in $STARTER because the package was used for business logic relevant to the specific $SAMPLE code, then that's not relevant to the template.  On the other hand, if you added a package update that would be relevant to any user of the template, then you should add it to the config file.  For instance, say you get a discrepancy between the versions of mocha:
+You need to be sure any discrepancies in version or in packages are due to custom changes not relevant to the template.  For instance, if $SAMPLE contains a package that is not in $CODE because the package was used for business logic relevant to the specific $SAMPLE code, then that's not relevant to the template.  On the other hand, if you added a package update that would be relevant to any user of the template, then you should add it to the config file.  For instance, say you get a discrepancy between the versions of mocha:
 ```
 21c28
 <     "mocha": "^5.0.2",
@@ -108,7 +119,7 @@ That's because you added that due to a security vulnerability with the older ver
     - mocha@7.1.2
 ```  
 
-You can also look at the results of `diff` on the other files and make sure that you know the reason.  Usually, it won't be an issue. Sometimes the difference is just due to something like using a different name than the sample, and can be ignored.  
+You can also look at the results of `diff` on the other files and make sure you know the reason.  Usually, it won't be an issue. Sometimes the difference is just due to something like using a different name than the sample, and can be ignored.  
 
 ## Files Not Being Generated
 These files fall into a few categories:
@@ -125,14 +136,8 @@ These files fall into a few categories:
 
 Create a `custom` directory in `$SAMPLE` (based on `dirs.custom` in the config file).  Then, refactor over to there the purely business logic files.  Then you can add an `--exclude=custom` to your `diff` and call it again.
 
-* The remaining files not being generated should in fact be generated by the template, and must be classified.
-
-    <a name="classify-files"></a>
-# Classify Remaining Files
-From the list of new or changed files, [classify each file](Classifying-Files) as standard, custom static or custom dynamic.
+* The remaining files not being generated should in fact be generated by the template, and must be [classified](Classifying-Files) as standard, custom static or custom dynamic.
 
 In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
-    
 
-
-If you are following the steps to create a template, please [return now](Creating-Templates#decide-needed-files).
+[Return to Creating Templates](Creating-Templates#decide-needed-files).

@@ -54,30 +54,20 @@ Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemp
       version: 1.0
     ```
 
-# Setup Code Sequence
+# Create Setup Sequence
 Follow the instructions to [create your own _placeholder_ code generator](Placeholder-Code-Creation), analogous to `create-react-app` for React.
 
-The whole thing is controlled by `placeholderAppCreation` in `$TEMPLATE/config.yml`.
+In short, find a $SAMPLE code base from which you would like to template.  Soon your $TEMPLATE will be generating a $STARTER and sample $CODE.
 
 <a name="decide-needed-files"></a>
-# Identify Needed Files
-Follow the instructions to [find your needed files](Find-Needed-Files) by comparing `$SAMPLE` to `$STARTER`.
 
 # Add Files
-1. Follow the instructions in [Build the Standard Directory](Standard-Directory) with all of standard files.
+Follow the instructions to [add your needed files](Add-Needed-Files) by comparing `$SAMPLE` to `$CODE`.
 
-2. Follow the instructions in [Create Static Data Types](Static-Data-Types) with the static files and then [Dynamic File Partials](Dynamic-Files).
-
-3. [Make the files customizable](Making-Files-Customizable).  That includes every `.hbs` file that you have created.
-
-4. Create a sample [ns file](NS-File) that would generate `$SAMPLE` from scratch.
-
-5. Run `ns newstarter` and then `ns generate` to repreoduce `$SAMPLE`. Compare results against `$SAMPLE`. Ideally, you should have a version of `$SAMPLE` that works just as well.  
-
-6. [Create a README file](README-File).
-The rest of this page expands on some details from the above list.
+# Create a Readme File
+Although it's not technically required, in practice you will have to [create a README file](README-File) to make it clear how to use the template.  It is reasonable to assume that someone using your template doesn't know much at all about how to create the code themselves, so you have to hold their hand. 
 
 # Support
-That's it!  Please feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new) or [ask for help from our new community](https://spectrum.chat/ns-flip/support?tab=posts)
+Please [ask for help from our new community](https://spectrum.chat/ns-flip/support?tab=posts) or feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new).
 
 Also, please contact us at `info@nostack.net` if you have suggestions or want us to see what you've created--could be we'll promote some examples soon. ☺ 
