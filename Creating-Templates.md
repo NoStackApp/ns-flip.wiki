@@ -2,8 +2,6 @@ Here are the steps to create a template:
 
 ![steps](images/create-template-steps.png)
 
-Below we refer to a [sample template](https://github.com/YizYah/basicNsFrontTemplate).
-
 # Create New Template
 1. Install the cli:
     ```console
