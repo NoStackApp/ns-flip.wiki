@@ -29,6 +29,8 @@ We assume that you are following the [steps to create a template](Creating-Templ
     ```
     You can inspect the code in $STARTER and make sure that everything looks about right. You can always update things and try again, so don't worry too much.
     
+    You also should check the json file to see whether any dependencies in $SAMPLE that are not added for specific business logic are also showing up in $CODE.
+    
 Then return to the [steps to create a template](Creating-Templates#setup-code-sequence).
 
 Following is more information if you need it.

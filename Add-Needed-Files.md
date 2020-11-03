@@ -125,7 +125,9 @@ You can also look at the results of `diff` on the other files and make sure you 
 These files fall into a few categories:
 * You must tell `ns-flip` to ignore them.  Ignored files do not change when you call `regenerate` and are ignored when you run `test`.
 
-  Files in `.git`, `meta`, and the `custom` directories get ignored automatically by `ns-flip`.  Also 'package.json' and 'package-lock.json'.  Currently, any further files that should be ignored must be added into the config file as an array under `ignore`.  For instance:
+  Files in `.git`, `meta`, and the `custom` directories get ignored automatically by `ns-flip`.  Also 'package.json' and 'package-lock.json'. **_Note_** Actually, `ns-flip` will update the package.json to reflect new or updated dependencies in the starter, but otherwise will not change the package.json.
+  
+  Currently, any further files that should be ignored must be added into the config file as an array under `ignore`.  For instance:
     ```
     ignore:
       - lib
