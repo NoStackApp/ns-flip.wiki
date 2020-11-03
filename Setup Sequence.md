@@ -3,6 +3,8 @@ Steps to create the setup sequence:
 
 `ns-flip` lets you create a "placeholder" builder for whatever type of app you are templating.  You can think of it as the equivalent of what `create-react-app` is for a React application. So if you want the world to use a certain type of app, you can make a placeholder version quickly with `ns-flip`.  
 
+
+
 # Steps
 We assume that you are following the [steps to create a template](Creating-Templates), and have already defined in a console session a `$SAMPLE` path to an application from which to template.  Also, that you have defined `$TEMPLATE` as the path to your template.
 

@@ -54,12 +54,12 @@ Of course, some parts of the code would be dangerous to expose to replacement. C
 ```
 You can simply turn it into a custom region:
 ```
-  // ns__custom_start styling
+  // ns__custom_start {{fileInfo}}, loc: styling
   // change styling here
   margin: 2em;
   padding: 1.5em;
   border: none;
   border-radius: 5px;
   background-color: #f5f5f5;
-  // ns__custom_end styling
+  // ns__custom_end {{fileInfo}}, loc: styling
 ```
