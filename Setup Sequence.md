@@ -27,10 +27,17 @@ We assume that you are following the [steps to create a template](Creating-Templ
       ✔ Install Dev Packages...
       ✔ Add Meta-Data
     ```
-    You can inspect the code in $STARTER and make sure that everything looks about right. You can always update things and try again, so don't worry too much.
+    You can inspect the code in $STARTER and make sure everything looks about right.
     
-    You also should check the json file to see whether any dependencies in $SAMPLE that are not added for specific business logic are also showing up in $CODE.
+    You also should check the json file to see whether any dependencies in $SAMPLE that are not added for specific business logic are also showing up in $CODE:
+    ```console
+   diff $SAMPLE/package.json $CODE/package.json
+   ```
+   If there are, you should add them to the config in `mainInstallation` or `devInstallation` as described below, then again run `newstarter`.
     
+   You can always update things and try again, so don't worry too much.
+     
+     
 Then return to the [steps to create a template](Creating-Templates#setup-code-sequence).
 
 Following is more information if you need it.
@@ -43,9 +50,9 @@ There are four keys under `placeholderAppCreation`:
 
 2. `preCommands`
 
-3. `MainInstallation`
+3. `mainInstallation`
 
-4. `DevInstallation`
+4. `devInstallation`
 
 Each is discussed in its own section.
 
