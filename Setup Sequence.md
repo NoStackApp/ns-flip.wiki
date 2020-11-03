@@ -64,13 +64,15 @@ You may start the process of generating code by running any number of interactiv
     
 An example of an `interactive` entry would be this:
     
-```
-interactive:
-   - file: npx
-     arguments:
-       - oclif
-       - multi
-       - $appDir
+```handlebars
+placeholderAppCreation:
+    ...
+    interactive:
+       - file: npx
+         arguments:
+           - oclif
+           - multi
+           - $appDir
 ``` 
 
 This list consists of a single command--running `oclif` using `npx`.  The name of the starter gets passed to oclif as an argument.
