@@ -52,7 +52,7 @@ Of course, some parts of the code would be dangerous to expose to replacement. C
   border-radius: 5px;
   background-color: #f5f5f5;
 ```
-You can simply turn it into a custom region:
+You can simply turn it into a custom region `<location>` by inserting `// ns__custom_start {{fileInfo}}, loc: <location>` before and ``// ns__custom_end {{fileInfo}}, loc: <location>``:
 ```
   // ns__custom_start {{fileInfo}}, loc: styling
   // change styling here
@@ -63,3 +63,4 @@ You can simply turn it into a custom region:
   background-color: #f5f5f5;
   // ns__custom_end {{fileInfo}}, loc: styling
 ```
+You can name the location whatever you want, but it must be unique for that file.
