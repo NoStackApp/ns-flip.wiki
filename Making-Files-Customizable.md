@@ -27,14 +27,21 @@ See a [sample file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/s
 Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it into the `partials` dir.  See this [sample partial](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/START_OF_FILE.hbs)
 
 # Marking up the Text
- ## Sections
 In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).
 
-Divide up your code as much as possible into sections.  Inevitably, your users will sometimes need to replace sections.  
+## Sections
+To create a section, you must place delimiters at the beginning and the end, like this:
+```
+// ns__start_section <section>
+...
+// ns__end_section <section>
+``` 
+You are allowed to embed as many levels of nested sections as you'd like.
+
+The ideal is to have several layers of nesting, so that your user will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
 
 As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  
 
-The ideal is to have several layers of nested sections, so that they will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
  
 Of course, some parts of the code would be dangerous to expose to replacement. Common sense is the best guide.
  
