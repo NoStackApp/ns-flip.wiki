@@ -15,5 +15,6 @@ The following items can appear there:
 7. **static**: declarations of static files used.  See more in [Static Files](Static-Files).
 7. **units**: ns divides dynamic data interfaces into units. You can see more about them in [Units](Units).
 8. **joins**: a way of combining units. See more about them in [Units](Units).
+9. **general**: a generic place to store info needed by your template.  The template README should tell you details if you need to add anything here.
 
 

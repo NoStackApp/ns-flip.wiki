@@ -41,13 +41,13 @@ The `fileInfo` object contains two keys, useful for standard `ns-flip` file iden
 You need this for identifying the file at the beginning, and currently for certain custom location specifications.
 
 ### General Info
-* nsInfo: the contents of the ns file for the code base
-* config: the contents of the config for the template
-
+* **nsInfo**: the contents of the ns file for the code base
+* **config**: the contents of the config for the template
+*  **general**: an object with info that a template can use.  If there is a package.json for a code base, then `general.json` will show the contents.  Other than that, you need to request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
 ## Static Context
 In addition to the [shared elements above](#shared-context-elements), a static context contains these elements, specified in the ns file for the instance:
-* slug
-* specs
+* **slug**
+* **specs**
 
 ## Dynamic Context
 In addition to the [shared elements above](#shared-context-elements), a dynamic context contains these elements:

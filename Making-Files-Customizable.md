@@ -6,7 +6,7 @@ That includes [standard, custom and dynamic](Classifying-Files) files.
 You need to add to your config file a filter `format.customFileFilter` for file types, e.g.
 ```
 format:
-  customFileFilter: '.{js,jsx,md}'
+  customFileFilter: '*.{js,jsx,md}'
 ```
 This example from the [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) indicates that all javascript and markdown files will be searched by `ns-flip` for custom code when running `test` or `generate`.
 
@@ -74,11 +74,11 @@ For instance, in markdown one way to comment is
 ```
  [//]: # ()
 ``` 
+**_Note_** You cannot have empty lines in such a markdown comment.
 
-So the start of a custom sections could be this:
+So the start of a custom section in a markdown file could be this:
 ```
 [//]: # (
 // ns__custom_start unit: general, comp: READMEmd, loc: content
 )
-
 ```
