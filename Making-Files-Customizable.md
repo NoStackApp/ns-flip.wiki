@@ -64,3 +64,21 @@ You can simply turn it into a custom region `<location>` by inserting `// ns__cu
   // ns__custom_end {{fileInfo}}, loc: styling
 ```
 You can name the location whatever you want, but it must be unique for that file.
+
+# Languages with Different Comment Delimiters
+If you use a language with delimiters other than `//` and `/*...*/` you must embed the ns-flip delimiters within a comment.  That may be fixed in a future version.
+
+For an example, see the [sample README.md](https://github.com/YizYah/basicNsFrontTemplate/blob/master/standard/README.md.hbs) in the sample template.
+
+For instance, in markdown one way to comment is
+```
+ [//]: # ()
+``` 
+
+So the start of a custom sections could be this:
+```
+[//]: # (
+// ns__custom_start unit: general, comp: READMEmd, loc: content
+)
+
+```
