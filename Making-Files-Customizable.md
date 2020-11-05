@@ -81,11 +81,11 @@ For instance, in markdown one way to comment is
 ```
  [//]: # ()
 ``` 
-**_Note_** You cannot have empty lines in such a markdown comment.
+> **_Note_** You cannot have empty lines in such a markdown comment.  You also shouldn't have a closing paren.
 
 So the start of a custom section in a markdown file could be this:
 ```
 [//]: # (
-// ns__custom_start unit: general, comp: READMEmd, loc: content
+// ns__custom_start {{fileInfo}}, loc: content
 )
 ```
