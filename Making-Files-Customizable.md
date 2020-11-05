@@ -79,9 +79,12 @@ For an example, see the [sample README.md](https://github.com/YizYah/basicNsFron
 
 For instance, in markdown one way to comment is
 ```
+
  [//]: # ()
 ``` 
-> **_Note_** You cannot have empty lines in such a markdown comment. You also shouldn't have a closing paren, and you need an empty line (or beginning of the file) before it.
+> **_Note_** You must have an empty line (or the beginning of the file) before it, and you cannot have empty lines or a closing paren inside such a markdown comment.
+
+That way seems to be the most platform independent. 
 
 So the start of a custom section in a markdown file could be this:
 ```
