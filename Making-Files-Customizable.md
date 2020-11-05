@@ -32,9 +32,9 @@ In every hbs file, you can specify sections and custom areas that you want to pr
 ## Sections
 To create a section, you must place delimiters at the beginning and the end, like this:
 ```
-// ns__start_section <section>
+// ns__start_section {{fileInfo}}, loc: <section>
 ...
-// ns__end_section <section>
+// ns__end_section {{fileInfo}}, loc: <section>
 ``` 
 You are allowed to embed as many levels of nested sections as you'd like.
 
@@ -81,7 +81,7 @@ For instance, in markdown one way to comment is
 ```
  [//]: # ()
 ``` 
-> **_Note_** You cannot have empty lines in such a markdown comment.  You also shouldn't have a closing paren.
+> **_Note_** You cannot have empty lines in such a markdown comment. You also shouldn't have a closing paren, and you need an empty line (or beginning of the file) before it.
 
 So the start of a custom section in a markdown file could be this:
 ```
