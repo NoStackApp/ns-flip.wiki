@@ -8,12 +8,20 @@ You also have access everywhere to the full list of partials in the `partials` d
 [This example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/partials) shows some subdirectories and a number of examples.  Many clauses that appear in multiple types of files are used.
  
 # Helpers
-The `helpers` directory should contain any helpers that you create.  Since `ns-flip` is written with typescript, your helpers should be in typescript as well, with a `.ts` extension.
+There are three sources for helpers currently at your disposal in `ns-flip`:
 
-See [this example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/helpers) for some ideas.
+1. `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package.  That will probably be replaced with [handlebars-helpers](https://www.npmjs.com/package/handlebars-helpers) soon.
+
+2. There are a few included helpers:
+    * `{{safe text}}` shows `text` without escape characters.  That is helpful if you are getting unwanted escapes of certain special characters such as quote marks.
+    * `{{curly true}}` produces a left curly brace `{`,  {{curly false}} returns `}`.
+
+3. The `helpers` directory should contain any helpers that you create.  Since `ns-flip` is written with typescript, your helpers should be in typescript as well, with a `.ts` extension.
+
+    See [this example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/helpers) for some ideas.
 
 # Context
-Your partials are automatically passed a complete context that is derived from your template's configuration and values in an ns file.
+Your `.hbs` templates for standard, static and dynamic files are passed a rich context automatically that is derived from your template's configuration and values in an ns file.
 
 The context varies a bit for each of the three types of files (standard, static and dynamic), as specified below.
 

@@ -10,6 +10,8 @@ format:
 ```
 This example from the [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) indicates that all javascript and markdown files will be searched by `ns-flip` for custom code when running `test` or `generate`.
 
+See [Custom File Filter](Config-File#custom-file-filter) for more information.
+
 # File Identification 
  At the beginning, you need to insert this line:
  ```
