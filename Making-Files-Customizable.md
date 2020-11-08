@@ -13,42 +13,34 @@ This example from the [sample config file](https://github.com/YizYah/basicNsFron
 See [Custom File Filter](Config-File#custom-file-filter) for more information.
 
 # File Identification 
- At the beginning, you need to insert this line:
+ Somewhere in the file (typically at the very top) you currently need to insert this file identifier:
  ```
-// ns__file {{fileInfo}}
+{{nsFile}}
 ```
+That requirement will probably disappear soon.
 
-But you could also create a partial for it, and call it, e.g.
+You also can insert the partial generated automatically if you ran `ns newtemplate`:
 ```
 {{> START_OF_FILE this}}
 ```
-That would allow you to have some other standard stuff that always appears.
+You can also edit that file at `$TEMPLATE/partials/START_OF_FILE.hbs`.  That allows you to have some other standard stuff that always appears.
 
-See a [sample file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/static/modal.hbs) with such a partial.
+> **_WARNING_** that partial is currently intended for languages that permit a multilined comment delimited with `/* ... */`.
 
-Then you can create your START_OF_FILE partial in `START_OF_FILE.hbs` and put it into the `partials` dir.  See this [sample partial](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/START_OF_FILE.hbs)
+See this [sample partial](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/START_OF_FILE.hbs) used in a [sample template file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/static/modal.hbs) with such a partial.
+
 
 # Marking up the Text
 In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).
 
-## Sections
-To create a section, you must place delimiters at the beginning and the end, like this:
-```
-// ns__start_section {{fileInfo}}, loc: <section>
-...
-// ns__end_section {{fileInfo}}, loc: <section>
-``` 
-You are allowed to embed as many levels of nested sections as you'd like.
-
-The ideal is to have several layers of nesting, so that your user will be able to replace with the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
-
-As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  
-
- 
-Of course, some parts of the code would be dangerous to expose to replacement. Common sense is the best guide.
- 
  ## Creating Custom Locations
- Anywhere styling is used, or anywhere else where you think that custom code is likely to be added, you should insert custom code sections.  It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.
+ Anywhere  you think that custom code is likely to be added, you should insert custom code locations.  To do so, simply insert
+ ```
+ {{custom <locationName>}}
+ ```  
+ into the template.
+ 
+ It's always better that your users be able to use custom code than to simply replace a section, because custom code sections are unlikely to be affected as much as section replacements when the ns file or the template change in the future.  See the format in [safe custom code](Safe-Custom-Code). The name of each custom section must be unique in any given .hbs file.
 
  ## Default Code
  `ns-flip` does not have a separate delimiter for a default section, because you can achieve the same effect by placing a custom delimiter around the default text.
@@ -61,19 +53,41 @@ Of course, some parts of the code would be dangerous to expose to replacement. C
   border-radius: 5px;
   background-color: #f5f5f5;
 ```
-You can simply turn it into a custom region `<location>` by inserting `// ns__custom_start {{fileInfo}}, loc: <location>` before and ``// ns__custom_end {{fileInfo}}, loc: <location>``:
+You can simply turn it into a custom region `<location>` by inserting `{{customStart <location>` before and `customEnd <location>` afterward:
 ```
-  // ns__custom_start {{fileInfo}}, loc: styling
-  // change styling here
+  {{customStart styling}}
+  // change your styling here!
   margin: 2em;
   padding: 1.5em;
   border: none;
   border-radius: 5px;
   background-color: #f5f5f5;
-  // ns__custom_end {{fileInfo}}, loc: styling
+  {{customEnd styling}}
 ```
-You can name the location whatever you want, but it must be unique for that file.
+You can name the location whatever you want, but it must be unique for that file.  If you ever decide to remove the default, you can reduce the whole section to a standard custom location section:
 
+  ```
+  {{custom styling}}
+  ```
+
+## Sections
+To create a section, you must place delimiters at the beginning and the end, like this:
+```
+{{start <section>}}
+...
+{{end <section>}}
+``` 
+
+For instance, to create a section `imports`, you would insert `{{start imports}}` before the imports and `{{end imports}}` after them.
+
+You are allowed to embed as many levels of nested sections as you'd like.
+
+The ideal is in fact several layers of nesting, so that your users will be able to replace one the finest granularity possible.  See the format in [safe custom code](Safe-Custom-Code). The name of each section must be unique in any given .hbs file.
+
+As a general rule, you should try to have most or all of the code inside of sections, so that someone can always modify parts of the code and still use the app.  
+ 
+Of course, some parts of the code would be dangerous to expose to replacement. Common sense is the best guide.
+ 
 # Languages with Different Comment Delimiters
 If you use a language with delimiters other than `//` and `/*...*/` you must embed the ns-flip delimiters within a comment.  That may be fixed in a future version.
 
@@ -88,9 +102,12 @@ For instance, in markdown one way to comment is
 
 That way seems to be the most platform independent. 
 
-So the start of a custom section in a markdown file could be this:
+So the start of a section in a markdown file could be this:
 ```
-[//]: # (
-// ns__custom_start {{fileInfo}}, loc: content
-)
+[//]: # ( {{start imports}})
 ```
+
+> **_Note_** An option to specify alternative comment delimiters is planned for `ns-flip`.
+
+
+> **_Warning_** You cannot call `{{custom <locationName>}} embedded within a comment, because the entire custom section will become a comment!  Instead, you must use `{{customStart <locationName>}}` and `{{customEnd <locationName>}}`.
