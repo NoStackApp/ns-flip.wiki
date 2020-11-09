@@ -52,6 +52,7 @@ You need this for identifying the file at the beginning, and currently for certa
 * **nsInfo**: the contents of the ns file for the code base
 * **config**: the contents of the config for the template
 *  **general**: an object with info that a template can use.  If there is a package.json for a code base, then `general.json` will show the contents.  Other than that, you need to request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
+
 ## Static Context
 In addition to the [shared elements above](#shared-context-elements), a static context contains these elements, specified in the ns file for the instance:
 * **slug**
@@ -62,8 +63,6 @@ In addition to the [shared elements above](#shared-context-elements), a dynamic 
     * nodeTypes, dataTypes, and boilerPlateInfo, derived from the config
     * stackInfo: info about the stack (derived from the ns file)
     * childrenInfo: info about the children in a unit for a given component (again, derived from the ns file)
-
-
 
 For instance, in this [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) you can find a list of `dataFunctionTypes` that refer to an earlier list of `componentTypes`.  When an ns file (see the [sample ns file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/sample.ns.yml)) for the template uses a dataFunctionType, `ns-flip` loads into contextForDynamic an object `boilerPlateInfo` that includes `componentType` for any given file.  
 
