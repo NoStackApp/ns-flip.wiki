@@ -5,7 +5,11 @@ We will iterate through this cycle until $CODE and $SAMPLE are identical:
 
 If you are following the [steps to create a template](Creating-Templates#decide-needed-files), you should by now have defined `$TEMPLATE`, `$SAMPLE`, `$STARTER` and `$CODE` environmental variables.   
 
-1. Whenever your template has changed, generate $CODE:
+1. Whenever your template has changed, you must regenerate $CODE.  Usually, this command is enough:
+```
+ns regenerate -c $CODE
+```
+If your startup sequence changes, you'll have to call `newstarter` again:
 ```
 ns newstarter -t $TEMPLATE -s $STARTER -c $CODE -f
 ```
@@ -24,9 +28,17 @@ diff -qr --exclude=node_modules \
 ```
 You might add `--exclude` statements to include files that are different but that do not concern us.  For instance, `package.json` and `package-lock.json`.
 
-3. Resolve differences between `$CODE` and `$SAMPLE`.  By the end of this process, either one will be a version of your $ORIGINAL that is based upon `$TEMPLATE`.  
+3. Resolve differences between `$CODE` and `$SAMPLE`.  For specific file differences, you can again use `diff`:
+```
+DIFFS_FOR_FILE=~/ns/diffs-for-file
+FILE=README.md
+diff $CODE/$FILE $SAMPLE/$FILE > $DIFFS_FOR_FILE
+```
 
 Then start over with step 1 until no differences remain. 
+
+By the end of this process, $CODE (or $SAMPLE) will be a version of your $ORIGINAL that is based upon `$TEMPLATE`.  
+
 
 Following is more detail for the third step.
 

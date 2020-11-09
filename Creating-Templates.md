@@ -25,7 +25,7 @@ It's effectively like a placeholder generator, analogous to `create-react-app` f
 <a name="decide-needed-files"></a>
 
 # Add Files
-Follow the instructions to [add your needed files](Add-Needed-Files).  You keep calling `diff` on `$SAMPLE` and `$CODE` and making them more and more equivalent until you have a version of the working code that was produced by the template.
+Follow the instructions to [add your needed files](Add-Files-For-Customization).  You keep calling `diff` on `$SAMPLE` and `$CODE` and making them more and more equivalent until you have a version of the working code that was produced by the template.
 
 # Create a Readme File
 Although it's not technically required, in practice a [README file](README-File) is necessary to explain how to use the template.  Actually, `ns newtemplate` generated a stub for you. 
