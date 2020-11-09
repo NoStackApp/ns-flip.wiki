@@ -1,4 +1,3 @@
-#Steps to Create Static Types
 ![](images/create-static-type.png)
 
 If your sample you are templating has a type of file that you want to allow your users to specify statically, do the following.
