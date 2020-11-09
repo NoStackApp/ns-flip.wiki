@@ -30,10 +30,26 @@ We assume that you are following the [steps to create a template](Creating-Templ
       ✔ Add Meta-Data
     ```
     You can inspect the code in $STARTER and make sure everything looks about right.
+
+    Then use `diff` to find the differences between $CODE and $SAMPLE:
+         ```
+         DIFFS_FILE=~/ns/diffs
+         diff -qr --exclude=node_modules \
+                  --exclude=.git \
+             $SAMPLE/ $CODE/ | sort \
+             | sed "s|$SAMPLE|\$SAMPLE|g" \
+             | sed "s|$CODE|\$CODE|g" \
+             | sed "s|: |\/|g" \
+             | sed "s|Only in \$SAMPLE/|not being generated: |g" \
+             | sed "s|Only in \$CODE/|new added: |g" \
+            > $DIFFS_FILE
+         ```
     
     You also should check the json file to see whether any dependencies in $SAMPLE that are not added for specific business logic are also showing up in $CODE:
     ```console
-   diff $SAMPLE/package.json $CODE/package.json
+   DIFFS_FOR_FILE=~/ns/diffs-for-file
+   FILE=package.json
+   diff $SAMPLE/$FILE $CODE/$FILE
    ```
    If there are, you should add them to the config in `mainInstallation` or `devInstallation` as described below, then again run `newstarter`.
     
