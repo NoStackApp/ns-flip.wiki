@@ -36,8 +36,6 @@ Follow the instructions to [add your needed files](Add-Files-For-Customization).
 # Create a Readme File
 Although it's not technically required, in practice a [README file](README-File) is necessary to explain how to use the template.  Actually, `ns newtemplate` generated a stub for you. 
 
-    
-[![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/KI_VdYiaxlA/0.jpg)](http://www.youtube.com/watch?v=KI_VdYiaxlA)
 
 # Support
 Please [ask for help from our new community](https://spectrum.chat/ns-flip/support?tab=posts) or feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new).
