@@ -6,11 +6,6 @@ That potentially divides up the burden of code maintenance.  A developer of a si
 ![](images/distributed-maintenance.png)
 
 
-<figure class="video_container">
-  <iframe width="480" height="360" src="https://www.youtube.com/embed/_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
-</figure>
-
-
 # Documentation
 Each of the above roles receives separate documentation:
 1. [Adding Custom Code](Adding-Custom-Code)
@@ -21,3 +16,9 @@ Each of the above roles receives separate documentation:
 * [Get Help](https://spectrum.chat/ns-flip/support?tab=posts)
 * [Community](https://spectrum.chat/ns-flip)
 * [Planned Changes](Plans)
+
+
+<figure class="video_container">
+  <iframe width="480" height="360" src="https://www.youtube.com/embed/_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
+</figure>
+
