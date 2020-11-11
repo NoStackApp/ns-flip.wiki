@@ -15,7 +15,7 @@ Here are the steps to create a template:
     ``` 
     and answer the questions there.
     
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/_Wg1J9KKvns/0.jpg)](http://www.youtube.com/watch?v=_Wg1J9KKvns)
+[![Getting Started with ns-flip 1.6 Templating](http://img.youtube.com/vi/_Wg1J9KKvns/0.jpg)](http://www.youtube.com/watch?v=_Wg1J9KKvns)
 
 # Create Setup Sequence
 Follow the instructions to [create your own setup sequence](Setup-Sequence).
@@ -24,6 +24,10 @@ In short, when you called `ns newtemplate` you identified a `$SAMPLE` code base 
 
 It's effectively like a placeholder generator, analogous to `create-react-app` for React.
 
+    
+[![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/KI_VdYiaxlA/0.jpg)](http://www.youtube.com/watch?v=KI_VdYiaxlA)
+
+
 <a name="decide-needed-files"></a>
 
 # Add Files
@@ -31,6 +35,9 @@ Follow the instructions to [add your needed files](Add-Files-For-Customization).
 
 # Create a Readme File
 Although it's not technically required, in practice a [README file](README-File) is necessary to explain how to use the template.  Actually, `ns newtemplate` generated a stub for you. 
+
+    
+[![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/KI_VdYiaxlA/0.jpg)](http://www.youtube.com/watch?v=KI_VdYiaxlA)
 
 # Support
 Please [ask for help from our new community](https://spectrum.chat/ns-flip/support?tab=posts) or feel free to [open an issue](https://github.com/NoStackApp/ns-flip/issues/new).

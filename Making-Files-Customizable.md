@@ -1,3 +1,7 @@
+
+[![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/2sb2SbRRoPk/0.jpg)](http://www.youtube.com/watch?v=2sb2SbRRoPk)
+
+
 There are three steps to make a file customizable.  This applies to any generated file.  
 
 That includes [standard, custom and dynamic](Classifying-Files) files.
