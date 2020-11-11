@@ -110,4 +110,4 @@ So the start of a section in a markdown file could be this:
 > **_Note_** An option to specify alternative comment delimiters is planned for `ns-flip`.
 
 
-> **_Warning_** You cannot call `{{custom <locationName>}} embedded within a comment, because the entire custom section will become a comment!  Instead, you must use `{{customStart <locationName>}}` and `{{customEnd <locationName>}}`.
+> **_Warning_** You cannot call `{{custom <locationName>}}` embedded within a comment, because the entire custom section will become a comment!  Instead, you must use `{{customStart <locationName>}}` and `{{customEnd <locationName>}}`.
