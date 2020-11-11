@@ -5,6 +5,13 @@ That potentially divides up the burden of code maintenance.  A developer of a si
 <a name="distributed-maintenance"></a>
 ![](images/distributed-maintenance.png)
 
+
+<!-- blank line -->
+<figure class="video_container">
+  <iframe src="https://www.youtube.com/watch?v=_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
+</figure>
+<!-- blank line -->
+
 # Documentation
 Each of the above roles receives separate documentation:
 1. [Adding Custom Code](Adding-Custom-Code)
