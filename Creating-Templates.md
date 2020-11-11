@@ -15,7 +15,7 @@ Here are the steps to create a template:
     ``` 
     and answer the questions there.
     
-
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/_Wg1J9KKvns/0.jpg)](http://www.youtube.com/watch?v=_Wg1J9KKvns)
 
 # Create Setup Sequence
 Follow the instructions to [create your own setup sequence](Setup-Sequence).
