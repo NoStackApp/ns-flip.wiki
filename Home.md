@@ -7,7 +7,7 @@ That potentially divides up the burden of code maintenance.  A developer of a si
 
 
 <figure class="video_container">
-  <iframe width=100% height=100% src="https://www.youtube.com/embed/_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
+  <iframe width="240" height="180" src="https://www.youtube.com/embed/_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
 </figure>
 
 
