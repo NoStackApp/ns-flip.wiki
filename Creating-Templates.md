@@ -13,8 +13,14 @@ Here are the steps to create a template:
     ```console
     ns newtemplate
     ``` 
-    and answer the questions there.  If you want to see what the command did, you can also see how to [do it manually]().
+    and answer the questions there..
     
+    
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=_Wg1J9KKvns
+" target="_blank"><img src="http://img.youtube.com/vi/_Wg1J9KKvns/0.jpg" 
+alt="Get Started Templating ns-flip 1.6" width="240" height="180" border="10" /></a>
+
+
 # Create Setup Sequence
 Follow the instructions to [create your own setup sequence](Setup-Sequence).
 
