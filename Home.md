@@ -5,10 +5,9 @@ That potentially divides up the burden of code maintenance.  A developer of a si
 <a name="distributed-maintenance"></a>
 ![](images/distributed-maintenance.png)
 
-
 <!-- blank line -->
 <figure class="video_container">
-  <iframe src="https://www.youtube.com/watch?v=_Wg1J9KKvns" frameborder="0" allowfullscreen="true"> </iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/_Wg1J9KKvns" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 <!-- blank line -->
 
