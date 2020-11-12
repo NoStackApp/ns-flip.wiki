@@ -1,0 +1,80 @@
+---
+**_WARNING_** This is Version 1.X documentation.  Please see the [latest version documentation](https://ns-flip.nostack.net/)!
+---
+
+Once you know the basics of [Handlebars](https://handlebarsjs.com/guide/), the following should be clear.  You need to understand the meaning of partials, helpers, and contextForDynamic.
+
+# Partials
+You also have access everywhere to the full list of partials in the `partials` directory.  A partial is specified within a Handlebars file of the same name (not counting the file extension).  You can add as many as you like, and create as many subdirectories as you need.  But, there are two naming constraints:
+1. The name of each partial must be unique.  
+2. Each partial file should have an '.hbs' extension.
+ 
+[This example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/partials) shows some subdirectories and a number of examples.  Many clauses that appear in multiple types of files are used.
+ 
+# Helpers
+There are three sources for helpers currently at your disposal in `ns-flip`:
+
+1. `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package.  That will probably be replaced with [handlebars-helpers](https://www.npmjs.com/package/handlebars-helpers) soon.
+
+2. There are a few included helpers:
+    * `{{safe text}}` shows `text` without escape characters.  That is helpful if you are getting unwanted escapes of certain special characters such as quote marks.
+    * `{{curly true}}` produces a left curly brace `{`,  {{curly false}} returns `}`.
+
+3. The `helpers` directory should contain any helpers that you create.  Since `ns-flip` is written with typescript, your helpers should be in typescript as well, with a `.ts` extension.
+
+    See [this example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/helpers) for some ideas.
+
+# Context
+Your `.hbs` templates for standard, static and dynamic files are passed a rich context automatically that is derived from your template's configuration and values in an ns file.
+
+The context varies a bit for each of the three types of files (standard, static and dynamic), as specified below.
+
+## Shared Context Elements
+### `names`
+`ns-flip` context includes a `names` object that contains, minimally, these values for naming an instance for a file:
+* singular: the name starting with uppercase [useful for a component class, for instance]
+* singularLowercase: component [useful for a component instance]
+* plural: a pluralized version of `singular`
+* pluralLowercase: a pluralized version of `singularLowercase`
+
+For instance, this line in an `.hbs` file:
+```
+describe('{{names.singularLowercase}}', () => {
+```
+will produce:
+> 
+
+### `fileInfo`
+The `fileInfo` object contains two keys, useful for standard `ns-flip` file identification when storing and retrieving custom code modifications.
+
+* unitName: a name for a dynamic unit, or group of files. 
+* component: the specific dynamic component or specific file.
+
+You need this for identifying the file at the beginning, and currently for certain custom location specifications.
+
+### General Info
+* **nsInfo**: the contents of the ns file for the code base
+* **config**: the contents of the config for the template
+*  **general**: an object with info that a template can use.  If there is a package.json for a code base, then `general.json` will show the contents.  Other than that, you need to request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
+
+## Static Context
+In addition to the [shared elements above](#shared-context-elements), a static context contains these elements, specified in the ns file for the instance:
+* **slug**
+* **specs**
+
+## Dynamic Context
+In addition to the [shared elements above](#shared-context-elements), a dynamic context contains these elements:
+    * nodeTypes, dataTypes, and boilerPlateInfo, derived from the config
+    * stackInfo: info about the stack (derived from the ns file)
+    * childrenInfo: info about the children in a unit for a given component (again, derived from the ns file)
+
+For instance, in this [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) you can find a list of `dataFunctionTypes` that refer to an earlier list of `componentTypes`.  When an ns file (see the [sample ns file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/sample.ns.yml)) for the template uses a dataFunctionType, `ns-flip` loads into contextForDynamic an object `boilerPlateInfo` that includes `componentType` for any given file.  
+
+So your partials can refer to `boilerPlateInfo.componentType`.  For an example, see the next section ([Conditional Branching](#conditional-branching)).
+
+As with all Handlebars helpers, you must explicitly specify their parameters and they do not have access to the full `ns-flip` contextForDynamic.
+
+# Conditional Branching
+`ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package for the sake of basic conditions. For instance, that permits you to check a value in your contextForDynamic and conditionally branch.  
+
+Here is an [example of conditional branching from contextForDynamic](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/BUTTON_SECTION.hbs).  One element of the contextForDynamic is `boilerPlateInfo`, which contains a key `componentType`.  There is some basic branching here based on that value.  Another key of `boilerPlateInfo` is `nodeType`, which is used in an embedded branch.
