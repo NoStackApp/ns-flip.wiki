@@ -1,9 +1,9 @@
 At any point, you can test your template against your $SAMPLE.
  
- 1. Generated a starter with a sample code base:
+ 1. Generate $CODE:
  ```
 CODE=$SAMPLES/code
-ns newstarter -t $TEMPLATE -s $STARTER -c $CODE
+ns generate $CODE -t $TEMPLATE
 ```
 
 2. Make sure it is generating the right files.  Add whatever `--exclude` statements you want and run this:
@@ -21,7 +21,7 @@ diff -qr --exclude=node_modules \
 ```
 
 3. Make corrections. 
-If you are seeing differences, and they are for generated files (static or dynamic)  it's either that you are generating them wrong or that you simply need to insert into $CODE the custom changes.  
+If you are seeing differences, and they are for generated files (static or dynamic),  either you are generating them wrong or you simply need to insert into $CODE the custom changes.  
 
 To turn $CODE into a version of $SAMPLE that works with your template, run this code for any file not working.  The example give
 ```
@@ -32,4 +32,3 @@ diff $OLD_FILE/$DIFFERENT_FILE $NEW_FILE/$DIFFERENT_FILE | sed '/^> /d' | sed 's
 Then edit the result and you'll see a nice list of code to add to the $CODE version, even telling you the line numbers.
 
 But if a change that you see is due to an error in generation, you have to modify $TEMPLATE and regenerate again.
-

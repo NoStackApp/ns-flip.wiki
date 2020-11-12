@@ -4,12 +4,10 @@ These are the steps performed by `ns newtemplate`. You can do them manually if y
     ```console
     NS_DIR=~/ns
     TEMPLATES=$NS_DIR/templates
-    STARTERS=$NS_DIR/starters
     SAMPLES=$NS_DIR/samples
 
     mkdir $NS_DIR
     mkdir $TEMPLATES
-    mkdir $STARTERS
     mkdir $SAMPLES
     ```
 3. identify a sample code base to serve as a model for your template.

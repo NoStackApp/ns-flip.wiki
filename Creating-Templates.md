@@ -20,9 +20,7 @@ Here are the steps to create a template:
 # Create Setup Sequence
 Follow the instructions to [create your own setup sequence](Setup-Sequence).
 
-In short, when you called `ns newtemplate` you identified a `$SAMPLE` code base from which you would like to template.  Soon `$TEMPLATE` will be generating a `$STARTER` and from it sample `$CODE` that runs any third party clis you used and adds other needed packages. 
-
-It's effectively like a placeholder generator, analogous to `create-react-app` for React.
+In short, when you called `ns newtemplate` you identified a `$SAMPLE` code base from which you would like to template.  Soon `$TEMPLATE` will be generating `$CODE` by running any third party clis (such as create-react-app) used to create sample and adds other needed packages. 
 
     
 [![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/KI_VdYiaxlA/0.jpg)](http://www.youtube.com/watch?v=KI_VdYiaxlA)

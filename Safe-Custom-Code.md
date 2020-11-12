@@ -1,10 +1,9 @@
-Your changes need to follow the guidelines below for your modifications to be preserved permanently. You need to understand them, and to test your code regularly using `ns test -c <code>`.
+Your changes need to follow the guidelines below for your modifications to be preserved permanently. You need to understand them, and to test your code regularly using `ns check $CODE`.
 
 The following types of changes are preserved:
 1. Code in designated custom Locations
 2. Replacement of designated sections
-3. Files in a designated custom folder
-
+3. Designated "ignored" files or files in "ignored" folders, including the `custom` folder
 
 # Custom Added Code
 You may insert any code that your app requires within *pre-designated* locations.  Please note that you cannot add one yourself that wasn't generated from the template!  A custom code location is currently specified with commented out delimiters at the beginning and end, as follows:
@@ -50,7 +49,7 @@ There is a designated folder, usually `src/custom`, for your own code. The folde
 
 You can put whatever you’d like in the custom folder.  Just realize that the more you change from generated code the more fragile the changes will be, so the general rule is that it’s better to stick to the generated components as much as you can.
 
-# Requesting Other Options
-If you want a modification that you cannot do in the ways indicated above, you should look into why. If someone else generated the code base, you may start by asking them, because it could be that your change is controlled from the ns file, which they (or you perhaps) could update.  Alternatively, it's very likely that the template maintainer would be willing and able to modify the template, because it can be hard to anticipate where to add designated custom code locations and to mark sections likely to be modified.  So ask them!
+Also, a template can specify that any list of files or folders are ignored.  Their contents will be preserved through a code generation.
 
-If you think that there's a need to modify `ns-flip` to allow something new, please don't be shy.  [Open an issue](https://github.com/NoStackApp/ns-flip/issues) and let us know!
+# Requesting Other Options
+If you think that there's a need to modify `ns-flip` to allow something new, please don't be shy.  [Open an issue](https://github.com/NoStackApp/ns-flip/issues) and let us know!  Or ask in our [community](https://spectrum.chat/ns-flip?tab=posts).

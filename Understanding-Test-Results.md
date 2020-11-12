@@ -1,29 +1,34 @@
-# The Risk of Ignoring Tests
+# The Risk of Ignoring Check Results
 
-You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.  When `ns generate` is called
-, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly will be gone!
+> **_Warning_** When `ns generate` is called, any modifications to the code not done correctly will be gone!
 
-Actually, there's a temporary backup directory created when you generate.  Say that your code is in the directory `$CODE`.  After running `ns generate -c $CODE`, a backup will be created at `$CODE.backup`.  So if you accidentally generated without properly testing and correcting your changes, you can retrieve everything from there.  But fair warning: every call to `ns generate -c $CODE` wipes out the last backup and creates a new one in its place.
+You can change anything in generated code, and it will run properly, so you may think everything is fine.  The problem is that if you don't follow the rules for [safe custom code](Safe-Custom-Code), your changes will likely disappear when the code gets regenerated.   
 
-# Using `ns test`
+When `ns generate` is called, `ns-flip` records all of your changes, generates the code from scratch, and then reapplies your changes in their proper locations. So any modifications to the code not done correctly disappear.
 
-Fortunately, there's a quick sanity check built into the system: you can test your code to see whether your modifications are safe by running:
+Actually, there *is* a temporary backup directory created when you generate.  Say that your code is in the directory `$CODE`.  After running `ns generate -c $CODE`, a backup will be created at `$CODE.backup`.  So if you accidentally generated without properly testing and correcting your changes, you can retrieve everything from there.  
+
+> **_Warning_**: every call to `ns generate $CODE` wipes out the last backup and creates a new one in its place.
+
+# Using `ns check`
+
+Fortunately, there's a quick sanity check built into the system: you can check your code to see whether your modifications are safe by running:
 
 ```
-$ npx ns-flip test -c $CODE
+$ npx ns-flip check $CODE
 ```
 
 Or, you can install `ns-flip` globally: `npm i -g ns-flip`.  Then you can run:
 ```
-$ ns test -c $CODE
+$ ns check $CODE
 ```
 
 It is advised to run `test` regularly.
 
-# WARNING: Using Current Code
-Please note that your code base must be current, or `test` will not work properly.  By a current code base, we mean that `generate` was last run with the same `$STARTER` and ns file that you have.  
+# Use Current Code
+Please note that your code base must be current, or `test` will not work properly.  By a current code base, we mean that `generate` was last run with the same version of `$TEMPLATE` and ns file that you have.  
 
-Whenever the ns file (`$CODE/meta/ns.yml`) changes or the contents of your `$STARTER` change, you should run `ns generate -c $CODE`.   If you don't know what that means, ask the person who built your code base, or check out [building code bases](Building-Code-Bases).  You might also be sure that you and the one who built your code base are both using the latest version of `ns-flip`, in the unlikely event that there were any breaking changes.
+Whenever the ns file (`$CODE/meta/ns.yml`) changes or the contents of your `$TEMPLATE` change, you should run `ns generate $CODE`.   If you don't know what that means, ask the person who built your code base, or check out [building code bases](Building-Code-Bases).  You might also be sure that you and the one who built your code base are both using the latest version of `ns-flip`, in the unlikely event that there were any breaking changes.
 
 # Discrepancies
 

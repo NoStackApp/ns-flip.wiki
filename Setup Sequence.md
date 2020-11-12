@@ -10,28 +10,27 @@ We assume that you are following the [steps to create a template](Creating-Templ
 
 1. Come up with a list of programs that you executed and packages you installed to create `$SAMPLE`.  (If you didn't create `$SAMPLE`, and you don't know whether they called any special tools, you'll just have to figure out what packages to install.)  
 
-    Your goal here is to run any program or install any package that would be a common denominator for the type of code base that you are templating.  So any packages that are specific to business logic that it only relevant to `$SAMPLE` should be ignored here.
+    Your goal here is to run any program or install any package that would be a common denominator for the type of code base you are templating.  So any packages that are specific to business logic that it only relevant to `$SAMPLE` should be ignored here.
 
 2. Specify the setup sequence as described in the [next section](#setup-specification). 
 
-3. Generate a starter to confirm that your setup code is generating a code base.
+3. Generate code to confirm that your setup code is generating a code base.
     ```console
-    STARTER=$STARTERS/starter
     CODE=$SAMPLES/code
-    ns newstarter -t $TEMPLATE -s $STARTER -c $CODE -f
+    ns generate $CODE -t $TEMPLATE
     ```
     You should see this:
     ```console
-    ? ns newstarter -t $TEMPLATE -s $STARTER
+    ? ns generate $CODE  -t $TEMPLATE
       ✔ Create Starter Directory
       ✔ Execute Pre-Commands
       ✔ Install General Packages...
       ✔ Install Dev Packages...
       ✔ Add Meta-Data
     ```
-    You can inspect the code in $STARTER and make sure everything looks about right.
+    You can inspect the code in $CODE and make sure everything looks about right.
 
-    Then use `diff` to find the differences between $CODE and $SAMPLE:
+    Then use `diff` to find the differences between $CODE and $SAMPLE.  Here is a good call to try:
          ```
          DIFFS_FILE=~/ns/diffs
          diff -qr --exclude=node_modules \
@@ -51,7 +50,7 @@ We assume that you are following the [steps to create a template](Creating-Templ
    FILE=package.json
    diff $SAMPLE/$FILE $CODE/$FILE
    ```
-   If there are, you should add them to the config in `mainInstallation` or `devInstallation` as described below, then again run `newstarter`.
+   If there are, you should add them to the config in `mainInstallation` or `devInstallation` as described below, then again run `generate`.
     
    You can always update things and try again, so don't worry too much.
      
@@ -61,9 +60,9 @@ Then return to the [steps to create a template](Creating-Templates#setup-code-se
 Following is more information if you need it.
 
 # Setup Specification
-You can place in your config file a `placeholderAppCreation` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) as a model.
+You can place in your config file a `setupSequence` object, which executes a sequence of commands.  See the [config file for the sample template](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) as a model.
 
-There are four keys under `placeholderAppCreation`:
+There are four keys under `setupSequence`:
 1. `interactive`
 
 2. `preCommands`
@@ -74,9 +73,8 @@ There are four keys under `placeholderAppCreation`:
 
 Each is discussed in its own section.
 
-The first time you do this, just try getting one step to work and running `newstarter`, then work your way to a complete list. 
+The first time you do this, just try getting one step to work and running `generate`, then work your way to a complete list. 
 
-**_Note_** You will have to delete the directory `$STARTER` before each call of `newstarter`. 
 
 ## **`interactive`** 
 You may start the process of generating code by running any number of interactive programs. These can even be bash scripts included in your template file.  You specify a list, and they get executed in the same order.  For each, provide:
@@ -85,28 +83,28 @@ You may start the process of generating code by running any number of interactiv
     
 * `arguments` the list of arguments passed into the command.  These are strings.
 
-    There is currently one general variable that you can use in `arguments`: `$appDir`.  The value of `$appDir` is whatever the name of the starter that gets passed by the user to `ns newstarter`.
+    There is currently one general variable that you can use in `arguments`: `$codeDir`.  The value of `$codeDir` is whatever the name of the code base that gets passed by the user to `ns generate`.
 
 * `options` an optional list of the options for [child_process](https://nodejs.org/api/child_process.html).  
     
 An example of an `interactive` entry would be this:
     
 ```handlebars
-placeholderAppCreation:
+setupSequence:
     ...
     interactive:
        - file: npx
          arguments:
            - oclif
            - multi
-           - $appDir
+           - $codeDir
 ``` 
 
-This list consists of a single command--running `oclif` using `npx`.  The name of the starter gets passed to oclif as an argument.
+This list consists of a single command--running `oclif` using `npx`.  The name that gets passed to oclif as an argument should be replaced by the name of your `$SAMPLE` code.
    
 All of the `interactive` list will be executed in order.  The user will have the opportunity to insert anything needed as prompted.
     
-**_Note_** It is actually better to insert any command that is *not* interactive [that executes without user interactions] under `precommands` as specified below.  It is better to have multiple templates that leave as little as possible up to the user running `ns newstarter`.  The only reason for `interactive` is that some programs do not allow you to specify options programmatically, so you have to run them interactively. 
+**_Note_** It is actually better to insert any command that is *not* interactive [that executes without user interactions] under `precommands` as specified below.  It is better to have multiple templates that leave as little as possible up to the user running `ns generate`.  The only reason for `interactive` is that some programs do not allow you to specify options programmatically, so you have to run them interactively. 
     
 ##  **`preCommands`** 
 This is a list of *un*interactive files or programs that get executed automatically in the order that you place them. 

@@ -2,16 +2,16 @@ We will iterate through this cycle until $CODE and $SAMPLE are identical:
 
 ![](images/add-needed-files.png)
 
+If you are following the [steps to create a template](Creating-Templates#decide-needed-files), you should by now have defined `$TEMPLATE`, `$SAMPLE`, and `$CODE` environmental variables.   
 
-If you are following the [steps to create a template](Creating-Templates#decide-needed-files), you should by now have defined `$TEMPLATE`, `$SAMPLE`, `$STARTER` and `$CODE` environmental variables.   
+1. Whenever your template has changed, you must regenerate $CODE.  Usually, running with the `generate` with the `--noSetup` flag is enough:
+```
+ns generate $CODE -t $TEMPLATE --noSetup
+```
+If your setup sequence changes, you'll have to go through a complete setup sequence again:
 
-1. Whenever your template has changed, you must regenerate $CODE.  Usually, this command is enough:
 ```
-ns regenerate -c $CODE
-```
-If your startup sequence changes, you'll have to call `newstarter` again:
-```
-ns newstarter -t $TEMPLATE -s $STARTER -c $CODE -f
+ns generate $CODE -t $TEMPLATE
 ```
 
 2. Keep using `diff` to find the differences between $CODE and $SAMPLE:
@@ -55,10 +55,10 @@ As the diagram above shows, essentially we will update `$TEMPLATE` and `$SAMPLE`
 ## Example
 Here's a sample output from running the command in step 2:
 ```
-Files $SAMPLE/.eslintrc and $STARTER/.eslintrc differ
-Files $SAMPLE/package.json and $STARTER/package.json differ
-Files $SAMPLE/package-lock.json and $STARTER/package-lock.json differ
-Files $SAMPLE/README.md and $STARTER/README.md differ
+Files $SAMPLE/.eslintrc and $SAMPLE/.eslintrc differ
+Files $SAMPLE/package.json and $SAMPLE/package.json differ
+Files $SAMPLE/package-lock.json and $SAMPLE/package-lock.json differ
+Files $SAMPLE/README.md and $SAMPLE/README.md differ
 not being generated: /lib
 not being generated: /.nyc_output
 not being generated: /oclif.manifest.json
@@ -87,7 +87,7 @@ We will deal with each separately.
 ## New Added File Diffs
 These can be either necessary (such as `meta`, needed by any code base) or superfluous.  In the above case, it happens that `hello` is a test generated automatically by a tool that was used in the setup sequence.  
 
-The second type of files should be removed.  That can be done with a call to `rm` in `placeholderAppCreation.preCommands` in the config file:
+The second type of files should be removed.  That can be done with a call to `rm` in `setupSequence.preCommands` in the config file:
 
 ```
   preCommands:
@@ -95,26 +95,26 @@ The second type of files should be removed.  That can be done with a call to `rm
       file: git
       arguments:
         - init
-        - $appDir
+        - $codeDir
     - title: remove extra hello file
       file: rm
       arguments:
-        - $appDir/src/commands/hello.ts
+        - $codeDir/src/commands/hello.ts
     - title: remove extra hello test
       file: rm
       arguments:
-        - $appDir/test/commands/hello.test.ts
+        - $codeDir/test/commands/hello.test.ts
 ```
 
 An added file or directory that **is** necessary can simply be copied over to $SAMPLE:
 ```
-cp -r $STARTER/meta/ $SAMPLE/meta
+cp -r $SAMPLE/meta/ $SAMPLE/meta
 ```
 
 ## Differing Files
 The most important file to check for differences is the `package.json` if you've got one:
 ```console
-diff $STARTER/package.json $SAMPLE/package.json
+diff $SAMPLE/package.json $SAMPLE/package.json
 ```
 
 You need to be sure any discrepancies in version or in packages are due to custom changes not relevant to the template.  For instance, if $SAMPLE contains a package that is not in $CODE because the package was used for business logic relevant to the specific $SAMPLE code, then that's not relevant to the template.  On the other hand, if you added a package update that would be relevant to any user of the template, then you should add it to the config file.  For instance, say you get a discrepancy between the versions of mocha:
@@ -125,7 +125,7 @@ You need to be sure any discrepancies in version or in packages are due to custo
 >     "mocha": "^7.1.2",
 41c48
 ```
-That's because you added that due to a security vulnerability with the older version.  So you can add or update `placeholderAppCreation.mainInstallation` to ensure that any starter will have the correct version.
+That's because you added that due to a security vulnerability with the older version.  So you can add or update `setupSequence.mainInstallation` to ensure that any code will have the correct version.
 ```
   mainInstallation:
     - mocha@7.1.2
@@ -137,7 +137,7 @@ You can also look at the results of `diff` on the other files and make sure you 
 These files fall into a few categories:
 * You must tell `ns-flip` to ignore them.  Ignored files do not change when you call `regenerate` and are ignored when you run `test`.
 
-  Files in `.git`, `meta`, and the `custom` directories get ignored automatically by `ns-flip`.  Also 'package.json' and 'package-lock.json'. **_Note_** Actually, `ns-flip` will update the package.json to reflect new or updated dependencies in the starter, but otherwise will not change the package.json.
+  Files in `.git`, `meta`, and the `custom` directories get ignored automatically by `ns-flip`.  Also 'package.json' and 'package-lock.json'. **_Note_** Actually, `ns-flip` will update the package.json to reflect new or updated dependencies in the code, but otherwise will not change the package.json.
   
   Currently, any further files that should be ignored must be added into the config file as an array under `ignore`.  For instance:
     ```

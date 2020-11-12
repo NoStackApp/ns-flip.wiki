@@ -26,6 +26,6 @@
     * File Types
         * [Add Needed Files](Add-Files-For-Customization)
         * [Classifying Files](Classifying-Files)
-        * [Standard Directory](Standard-Directory)
+        * [Standard Files](Standard-Directory)
         * [Static Files](Static-Data-Types)
         * [Dynamic Files](Dynamic-Files)

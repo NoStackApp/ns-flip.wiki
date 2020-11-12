@@ -2,9 +2,9 @@
 [![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/2sb2SbRRoPk/0.jpg)](http://www.youtube.com/watch?v=2sb2SbRRoPk)
 
 
-There are three steps to make a file customizable.  This applies to any generated file.  
+There are three steps to make a file customizable.  
 
-That includes [standard, custom and dynamic](Classifying-Files) files.
+This applies to any generated file.  That includes [standard, custom and dynamic](Classifying-Files) files.
 
 # Put File Extension into Filter
 You need to add to your config file a filter `format.customFileFilter` for file types, e.g.
