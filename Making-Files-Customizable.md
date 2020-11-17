@@ -1,40 +1,12 @@
 
 [![Create Setup Sequence With ns-flip 1.6 Templating010394](http://img.youtube.com/vi/2sb2SbRRoPk/0.jpg)](http://www.youtube.com/watch?v=2sb2SbRRoPk)
 
-
-There are three steps to make a file customizable.  
-
+# Files That You Can Make Customizable
 This applies to any generated file.  That includes [standard, custom and dynamic](Classifying-Files) files.
 
-# Put File Extension into Filter
-You need to add to your config file a filter `format.customFileFilter` for file types, e.g.
-```
-format:
-  customFileFilter: '*.{js,jsx,md}'
-```
-This example from the [sample config file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/config.yml) indicates that all javascript and markdown files will be searched by `ns-flip` for custom code when running `test` or `generate`.
+> **_Note_** Any file must be matched by the `format.customFileFilter` glob in your template config file.  E.g. `*.{js,jsx,md}`. See [Custom File Filter](Config-File#custom-file-filter) for more information.
 
-See [Custom File Filter](Config-File#custom-file-filter) for more information.
-
-# File Identification 
- Somewhere in the file (typically at the very top) you currently need to insert this file identifier:
- ```
-{{nsFile}}
-```
-That requirement will probably disappear soon.
-
-You also can insert the partial generated automatically if you ran `ns newtemplate`:
-```
-{{> START_OF_FILE this}}
-```
-You can also edit that file at `$TEMPLATE/partials/START_OF_FILE.hbs`.  That allows you to have some other standard stuff that always appears.
-
-> **_WARNING_** that partial is currently intended for languages that permit a multilined comment delimited with `/* ... */`.
-
-See this [sample partial](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/START_OF_FILE.hbs) used in a [sample template file](https://github.com/YizYah/basicNsFrontTemplate/blob/master/static/modal.hbs) with such a partial.
-
-
-# Marking up the Text
+# Make a File Customizable
 In every hbs file, you can specify sections and custom areas that you want to produce.  As stated above, you should become familiar with [safe custom code](Safe-Custom-Code).
 
  ## Creating Custom Locations
@@ -93,25 +65,16 @@ As a general rule, you should try to have most or all of the code inside of sect
 Of course, some parts of the code would be dangerous to expose to replacement. Common sense is the best guide.
  
 # Languages with Different Comment Delimiters
-If you use a language with delimiters other than `//` and `/*...*/` you must embed the ns-flip delimiters within a comment.  That may be fixed in a future version.
+If you use a language with delimiters other than `/*...*/` you should insert opening and closing delimiters for the language into the `format` value in the config file.
 
-For an example, see the [sample README.md](https://github.com/YizYah/basicNsFrontTemplate/blob/master/standard/README.md.hbs) in the sample template.
-
-For instance, in markdown one way to comment is
+In this example, `*.md` (Markdown) files will be matched, so `openComment` and `closeComment` both contain entries for md.
 ```
-
- [//]: # ()
-``` 
-> **_Note_** You must have an empty line (or the beginning of the file) before it, and you cannot have empty lines or a closing paren inside such a markdown comment.
-
-That way seems to be the most platform independent. 
-
-So the start of a section in a markdown file could be this:
+format:
+  customFileFilter: '*.{ts,tsx,md}'
+  defaultOpenComment: "/*"
+  defaultCloseComment: "*/"
+  openComment:
+    .md: "\n[//]: # ("
+  closeComment:
+    .md: ")"
 ```
-[//]: # ( {{start imports}})
-```
-
-> **_Note_** An option to specify alternative comment delimiters is planned for `ns-flip`.
-
-
-> **_Warning_** You cannot call `{{custom <locationName>}}` embedded within a comment, because the entire custom section will become a comment!  Instead, you must use `{{customStart <locationName>}}` and `{{customEnd <locationName>}}`.

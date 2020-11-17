@@ -57,7 +57,11 @@ You need this for identifying the file at the beginning, and currently for certa
 In addition to the [shared elements above](#shared-context-elements), a static context contains these elements, specified in the ns file for the instance:
 * **slug**
 * **specs**
-
+* A number of fields about the dynamic hierarchy that can be useful:
+    * **sources**: all units.  For each, there is a `sourceConst` which is recommended as a consistent way to refer programmatically to the unit, and `sourceId` if the ns file defines it in a `backend` section.
+    * **types**: all types.  For each, there are `typeConst` and `typeId`, analogous to `sourceConst` and `sourceId` for types.
+    * **actionTypes**.  For each there is `actionType` and `actions`.  Each action has `actionConst` and `actionId`.
+    
 ## Dynamic Context
 In addition to the [shared elements above](#shared-context-elements), a dynamic context contains these elements:
     * nodeTypes, dataTypes, and boilerPlateInfo, derived from the config
