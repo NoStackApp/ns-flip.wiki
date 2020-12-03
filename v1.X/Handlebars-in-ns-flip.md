@@ -30,7 +30,7 @@ Your `.hbs` templates for standard, static and dynamic files are passed a rich c
 The context varies a bit for each of the three types of files (standard, static and dynamic), as specified below.
 
 ## Shared Context Elements
-### `names`
+### names
 `ns-flip` context includes a `names` object that contains, minimally, these values for naming an instance for a file:
 * singular: the name starting with uppercase [useful for a component class, for instance]
 * singularLowercase: component [useful for a component instance]
@@ -44,7 +44,7 @@ describe('{{names.singularLowercase}}', () => {
 will produce:
 > 
 
-### `fileInfo`
+### fileInfo
 The `fileInfo` object contains two keys, useful for standard `ns-flip` file identification when storing and retrieving custom code modifications.
 
 * unitName: a name for a dynamic unit, or group of files. 
