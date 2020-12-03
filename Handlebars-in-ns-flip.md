@@ -10,7 +10,7 @@ You also have access everywhere to the full list of partials in the `partials` d
 # Helpers
 There are three sources for helpers currently at your disposal in `ns-flip`:
 
-1. `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package.  That will probably be replaced with [handlebars-helpers](https://www.npmjs.com/package/handlebars-helpers) soon.
+1. `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package.  That will probably be enhanced or replaced with [handlebars-helpers](https://www.npmjs.com/package/handlebars-helpers) soon.
 
 2. There are a few included helpers:
     * `{{safe text}}` shows `text` without escape characters.  That is helpful if you are getting unwanted escapes of certain special characters such as quote marks.
@@ -40,18 +40,17 @@ describe('{{names.singularLowercase}}', () => {
 will produce:
 > 
 
-### `fileInfo`
-The `fileInfo` object contains two keys, useful for standard `ns-flip` file identification when storing and retrieving custom code modifications.
-
-* unitName: a name for a dynamic unit, or group of files. 
-* component: the specific dynamic component or specific file.
-
-You need this for identifying the file at the beginning, and currently for certain custom location specifications.
-
 ### General Info
 * **nsInfo**: the contents of the ns file for the code base
 * **config**: the contents of the config for the template
-*  **general**: an object with info that a template can use.  If there is a package.json for a code base, then `general.json` will show the contents.  Other than that, you need to request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
+*  **general**: an object with info that a template can use.  There are a few automatically included items:
+    1. If there is a package.json for a code base, then `general.json` will show the contents.  
+    
+        For instance, `{{general.json.name}}` will show the name of the file.
+    2. The current code directory is `general.codeDir`.
+    
+    Other than that, the template developer must request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
+
 
 ## Static Context
 In addition to the [shared elements above](#shared-context-elements), a static context contains these elements, specified in the ns file for the instance:
@@ -78,3 +77,12 @@ As with all Handlebars helpers, you must explicitly specify their parameters and
 `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package for the sake of basic conditions. For instance, that permits you to check a value in your contextForDynamic and conditionally branch.  
 
 Here is an [example of conditional branching from contextForDynamic](https://github.com/YizYah/basicNsFrontTemplate/blob/master/partials/BUTTON_SECTION.hbs).  One element of the contextForDynamic is `boilerPlateInfo`, which contains a key `componentType`.  There is some basic branching here based on that value.  Another key of `boilerPlateInfo` is `nodeType`, which is used in an embedded branch.
+
+
+## `fileInfo`
+The `fileInfo` object contains two keys, useful for standard `ns-flip` file identification when storing and retrieving custom code modifications.
+
+* unitName: a name for a dynamic unit, or group of files. 
+* component: the specific dynamic component or specific file.
+
+This gets inserted at the beginning of a file in an `ns__file` comment for the sake of ns-flip.  You normally don't have to do anthing with it.
