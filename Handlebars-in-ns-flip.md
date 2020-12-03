@@ -12,6 +12,8 @@ There are three sources for helpers currently at your disposal in `ns-flip`:
 
 1. `ns-flip` provides the full use of the [just-handlebars-helpers](https://www.npmjs.com/package/just-handlebars-helpers) package.  That will probably be enhanced or replaced with [handlebars-helpers](https://www.npmjs.com/package/handlebars-helpers) soon.
 
+    For instance, `{{capitalizeFirst 'just wow'}}` produces `Just wow` and `{{and value1 value2}}` will result in the `value1 && value2` (useful for `{{#if}} for instance).
+
 2. There are a few included helpers:
     * `{{safe text}}` shows `text` without escape characters.  That is helpful if you are getting unwanted escapes of certain special characters such as quote marks.
     * `{{curly true}}` produces a left curly brace `{`,  {{curly false}} returns `}`.
@@ -35,10 +37,9 @@ The context varies a bit for each of the three types of files (standard, static 
 
 For instance, this line in an `.hbs` file:
 ```
-describe('{{names.singularLowercase}}', () => {
+describe('{{names.singular}}', () => {
 ```
-will produce:
-> 
+where a current component is "sample" will produce `Sample`.
 
 ### General Info
 * **nsInfo**: the contents of the ns file for the code base
