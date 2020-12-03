@@ -1,7 +1,7 @@
 Once you know the basics of [Handlebars](https://handlebarsjs.com/guide/), the following should be clear.  You need to understand the meaning of partials, helpers, and contextForDynamic.
 
 # Partials
-You also have access everywhere to the full list of partials in the `partials` directory.  A partial is specified within a Handlebars file of the same name (not counting the file extension).  You can add as many as you like, and create as many subdirectories as you need.  But, there are two naming constraints:
+You have access everywhere to the full list of partials in the `partials` directory.  A partial is specified within a Handlebars file of the same name (not counting the file extension).  You can add as many as you like, and create as many subdirectories as you need.  But, there are two naming constraints:
 1. The name of each partial must be unique.  
 2. Each partial file should have an '.hbs' extension.
  
