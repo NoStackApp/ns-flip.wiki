@@ -156,3 +156,4 @@ In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a f
 
 [Return to Creating Templates](Creating-Templates#decide-needed-files).
 ==============================================================================================================================================
+Here is test comment.
