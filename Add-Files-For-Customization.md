@@ -155,3 +155,4 @@ Create a `custom` directory in `$SAMPLE` (based on `dirs.custom` in the config f
 In the above example, `src` has `pushChanges.ts` and `commands/push.ts`.  If a file is just an application-specific command, like `pushChanges`, it will probably have to be placed into a `custom` directory, and is not directly relevant to the creation of the template.
 
 [Return to Creating Templates](Creating-Templates#decide-needed-files).
+==============================================================================================================================================
